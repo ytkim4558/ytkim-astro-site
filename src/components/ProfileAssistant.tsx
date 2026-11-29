@@ -7,15 +7,15 @@ const ENDPOINT = import.meta.env.PUBLIC_PROFILE_CHAT_ENDPOINT ?? '/api/profile-c
 
 const facts = {
   openSearch:
-    '김용탁은 AWS Cloud Support Engineer이자 OpenSearch SME입니다. 고객의 OpenSearch 이슈, 분석 워크로드, 운영 문제, 에스컬레이션 흐름을 다루며 troubleshooting과 기술 커뮤니케이션을 중심으로 일합니다.',
+    '김용탁은 AWS Cloud Support Engineer II이자 Amazon OpenSearch Service L3 SME(사내 Tier-3 인증)입니다. 전 세계 sev2~sev5 에스컬레이션을 처리하며, Kiro 기반 CHBP Monitor와 AWS Countdown Premium(CDP) 리전 마이그레이션(서버 오류 0건) 같은 운영 도구·프로젝트를 직접 만들고 이끌었습니다. Quality Culture Board Story Award(2026.11), APJ Top ~100 Kiro/Q CLI Power User 선정.',
   aiWorkflow:
-    'AI workflow 쪽에서는 MCP로 Slack, Outlook, wiki, ticket search, local tools를 연결하고, 답변 검증, 이슈 재현, case aging triage, handoff 흐름을 설계했습니다.',
+    'AI workflow 쪽에서는 Kiro 기반 CHBP Monitor(케이스 핸들링 기준 이탈·업데이트 누락 탐지, 매니저 요약·개인 알림), MCP로 Slack·Outlook·wiki·ticket search를 연결한 답변 검증·이슈 재현·case aging triage 흐름, 그리고 AI coding agent 세션을 찾고 이어가는 claude-resume·codex-resume를 만들었습니다.',
   projects:
-    '대표 작업물은 claude-resume, codex-resume, linkedin-posting-mcp, 그리고 Engineering Notes 사이트입니다. AI coding agent 세션을 찾고 이어가기 위한 TUI 도구와 LinkedIn 초안/승인 워크플로가 포함됩니다.',
+    '대표 작업물은 CHBP Monitor, claude-resume, codex-resume, linkedin-posting-mcp, 그리고 Engineering Notes 사이트입니다. AI coding agent 세션을 찾고 이어가기 위한 TUI 도구와 LinkedIn 초안/승인 워크플로가 포함됩니다.',
   education:
-    '학력은 한양대학교 대학원 컴퓨터공학과 석사(2010.03~2012.02, 4.14/4.50), 한국산업기술대학교 컴퓨터공학과 학사(2006.03~2010.02, 4.25/4.50), 동북고등학교입니다.',
+    '학력은 한양대학교 대학원 컴퓨터공학과 석사(2010.03~2012.02, 4.14/4.50), 한국산업기술대학교 컴퓨터공학과 학사(2006.03~2010.02, 4.24/4.5), 동북고등학교입니다.',
   profile:
-    '김용탁은 모바일 앱과 백엔드 개발에서 시작해 데이터 플랫폼과 AWS Analytics Support로 확장했고, 현재는 OpenSearch SME 경험과 AI 지원 자동화 워크플로를 결합해 반복되는 문제를 도구화하는 데 집중합니다.',
+    '김용탁은 모바일 앱과 백엔드 개발에서 시작해 데이터 플랫폼과 AWS Analytics Support로 확장했고, 현재는 OpenSearch L3 SME로 대규모 프로덕션 장애를 해결하면서 반복되는 운영을 AI 에이전트와 도구로 줄이는 일을 합니다.',
 };
 
 type ChatMessage = {

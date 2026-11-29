@@ -11,6 +11,7 @@ title: "전체 경력·프로젝트·학술 기록"
 - 회사소개 : 글로벌 최대 규모 퍼블릭 클라우드 서비스 제공 기업
 - Analytics 부서
 - 직책 : Cloud Support Engineer II (2023.10~현재) / Cloud Support Engineer (2022.04~2023.10)
+- 역할 : Amazon OpenSearch Service L3 SME (사내 Tier-3 인증) · Korea Region Quality Program Champion
 
 ### 담당 업무
 - AWS Analytics 서비스 (Amazon OpenSearch, Amazon Kinesis, Amazon QuickSight) 에 대한 기술 지원 제공
@@ -20,14 +21,25 @@ title: "전체 경력·프로젝트·학술 기록"
 - OpenSearch 인덱싱, 쿼리 성능, 클러스터 스케일링 관련 문제 진단 및 해결
 - 실시간 분석 및 시각화 솔루션 아키텍처 권장사항 제공
 
+### 주요 성과·도구
+- **CHBP Monitor (Kiro 기반 Case Handling Best Practice Monitoring)** — 고객 케이스와 내부 서비스팀 escalation 티켓에서 핸들링 기준 이탈·진행상황 누락을 탐지해 매니저에게 다음 조치가 담긴 요약, 엔지니어에게 개인 케이스 일일 알림을 발송. 온콜 스크린샷 OCR, 매니저 체인 lookup, 영문 escalation 메일 생성을 하나의 흐름으로 통합. 한국에서 시작해 일본·대만·ANZ 매니저 요청으로 확장했고 **Quality Culture Board Story Award(2026.11)** 수상
+- **AWS Countdown Premium(CDP) 리전 마이그레이션 (2026.11 종료)** — 리전 이전 OpenSearch 담당. 복제 계획을 실제 도메인과 대조해 검증하고, 테스트 환경에서 전제조건을 재현하는 과정에서 공개 문서 오류를 발견. 컷오버 1주 전 런북을 검토하고 프로덕션 컷오버를 모니터링해 **서버 오류 0건** 확인
+- **ELB log-analysis tool migration** — dependency deprecation에 맞춰 사내 로그 분석 도구를 이전하고 팀 워크플로 복구
+- **AWS Countdown Premium 한국어 플레이북** — 한국 리전 runbook 작성·유지
+
 ### 주요 인정/승급
-- 2023.05 **AWS Certified OpenSearch Subject Matter Expert** 인정
+- 2023.05 **Amazon OpenSearch Service SME** — 전 세계 escalation을 처리하는 사내 Tier-3 인증 (accredited member)
 - 2023.10 Cloud Support Engineer II 승급
+- 2024.12 **AWSome All-Star** — AWSome program 최상위 tier, 대규모 OpenSearch production 클러스터 안정화
+- 2025.02 **APJ Area of the Year** — APJ Support Engineering 리더십 인정
+- 2025.12 **APJ Top ~100 Kiro / Q Developer CLI Power User** — APJ Support Engineering 조직 내 AWS Developer Tools 팀 선정, MCP·AI agent 개선 캠페인 use-case 기여
 - 2026.02 **AWS Certified Solutions Architect – Associate** 취득
+- 2026.11 **Quality Culture Board Story Award** — CHBP Monitor 사례
 
 ### 사용 기술
 - AWS : Amazon OpenSearch Service, Amazon Kinesis, Amazon QuickSight, CloudWatch, S3, EC2, IAM
 - 분산 시스템 트러블슈팅, 쿼리 최적화, 데이터 인제스천 파이프라인 설계
+- AI 지원 워크플로 구축 : Kiro, Python, 사내 MCP/에이전트 도구
 - 영문 기술 커뮤니케이션 및 글로벌 서비스 팀 협업
 
 <div id="detail-cj" class="company-heading">
@@ -72,6 +84,26 @@ title: "전체 경력·프로젝트·학술 기록"
 #### CGV AI Competitor 시스템 모니터링 및 유지보수
 - 담당 업무 : AI 기반 경쟁사 분석 시스템 운영, 장애 대응, 유지보수
 
+#### CJ ENM 빅데이터 플랫폼 Tibuzz API 연계 (2019.10)
+- 개요 : 하둡 기반 플랫폼 구축 중 OOZIE 워크플로우와 Tibuzz API 호출·JSON 파싱 오류를 수정하고 비식별·클러스터 적재 연결
+- 담당 업무 : OOZIE 워크플로우 수정, API 연계 및 적재 로직 구현
+- 환경 : OOZIE, Java, Python, Impala
+
+#### 제일제당 식품 키워드 인스타그램 크롤러 · DB 이관 (2020.01)
+- 개요 : MongoDB 기반 크롤러 저장소를 HDFS/Hive 구조로 이관하고 적재 코드 변경
+- 담당 업무 : 스토리지 이관 및 적재 파이프라인 수정
+- 환경 : Python, MongoDB, HDFS, Hive
+
+#### CJ대한통운 송장 데이터 추출 · 큐빅스 업로드 (2020.01~02)
+- 개요 : 판매 요구사항에 맞춰 송장 데이터를 추출·변환해 큐빅스(Cubix)에 업로드하고 데이터 구매·가입 승인 관리
+- 담당 업무 : Netezza SQL 추출 쿼리 작성, 큐빅스 업로드, 승인 프로세스 운영
+- 환경 : Netezza SQL, Cubix
+
+#### LG생활건강 매출·발주 통합관리 시스템 운영·유지보수 (2020.01~)
+- 개요 : 인수인계 문서만 남은 상태에서 코드를 파악하고 문서 오류를 수정했으며, DB 적재 이슈 해결과 이베이 채널 증설·인증 방식 변경 대응 유지보수 수행
+- 담당 업무 : 코드·문서 정합성 복구, DB 적재 안정화, 이베이 채널 증설 및 인증 방식 유지보수
+- 환경 : Spring, DB2, Redis, MySQL, Python
+
 ### 사용 기술
 - Client : Python, Java
 - Server : Linux
@@ -90,7 +122,9 @@ title: "전체 경력·프로젝트·학술 기록"
 - 개발팀, SW Engineer, Manager
 
 ### 담당 업무
-- Android, iOS 앱 개발, 벡엔드, DB 관리, 신규앱 기획 및 개발 
+- CTO와 2인 개발 체제로 Android/iOS 앱, 백엔드, DB, 관리자 웹·앱을 전 영역 담당
+- 기존 블루투스 락 기반 자전거 서비스를 해외 스쿠터 서버 API 호출 기반 플랫폼으로 마이그레이션
+- 운전면허 검증 도입, 스쿠터 수거·배치용 관리자 앱(지매니·지매니저) 최초 구축
 
 ### 프로젝트 진행사항
 
@@ -118,13 +152,7 @@ title: "전체 경력·프로젝트·학술 기록"
 - 담당 업무 : 운전면허 검증 기능 추가 , DB 테이블 생성 및 수정, 백엔드 관련 기능 추가
 - 환경 : Object-C, Java, iOS, Android, PHP, Firebase, MySQL
 
-#### '지빌리티' 운전면허 검증 기능 추가
-- 기간 : 2019.05.13~ 2019.05.31
-- 개요 : 운전면허 검증하는 기능 추가, 새로 회원가입하는 유저와 기존 회원가입된 유저가 면허증 추가하는 기능 추가, 면허가 필요한 차량탈 때 면허 있는지 조회하여 필터링하는 기능 추가 
-- 담당 업무 : 운전면허 검증 기능 추가 , DB 테이블 생성 및 수정, 백엔드 관련 기능 추가
-- 환경 : Object-C, Java, iOS, Android, PHP, Firebase, MySQL
-
-#### '지매니' AOS, iOS 앱 신규 개발
+#### '지매니' AOS, iOS 앱 최초 개발
 - 기간 : 2019.01~ 2019.05
 - 개요 : 스쿠터 소셜 크라우드 펀딩 앱. 저녁시간에 충전기를 구매한 Charger가 스쿠터의 QR코드를 스캔해서 락을 연후 집에 가져가서 충전한 후 집에 가져가면 돈을 버는 앱 1인 개발
 - 담당 업무 : REST API 설계, 앱 시나리오 설계, 앱 디자인 및 ui 설계 및 기능 개발, DB 테이블 설계, 관리자 웹페이지 구성
@@ -145,7 +173,7 @@ title: "전체 경력·프로젝트·학술 기록"
 
 #### '지빌리티' 스쿠터 대여, 반납 기능 추가
 - 기간 : 2018.11 ~ 2018.12
-- 개요 :  기존 블루투스락 기반 자전거에서 통신 가능한 락으로 전동 킥보드를 대여 및 반납 플랫폼 신규 구축
+- 개요 :  기존 블루투스락 기반 자전거 서비스를 해외 스쿠터 서버와 통신하는 API 호출 기반 플랫폼으로 마이그레이션해 전동 킥보드 대여·반납 서비스로 확장
 - 담당 업무 : REST API 설계, 앱 시나리오 설계, 앱 디자인 및 ui 설계 및 기능 개발, DB 테이블 설계, 관리자 웹페이지 구성
 - 환경 : Objective-C, JAVA, iOS, Android, PHP, Firebase, MySQL
 - [지빌리티(AOS)링크](https://play.google.com/store/apps/details?id=com.gbike.gbike&hl=ko)
@@ -198,9 +226,9 @@ title: "전체 경력·프로젝트·학술 기록"
 1. 앱 crash 원인인 메모리 누수 파악 및 수정
 #### 사용 기술 : RealmDB, HTTP, JSON, Java, Android Studio, Android 기기 원격 디버깅, Git
 
-#### ‘포피스(Popiece)’ 프로토 타입 App개발 (iOS 개발)
+#### ‘포피스(Popiece)’ iOS 앱 개발·출시 (iOS 개발)
 - 기간 : 2017.09 ~ 2018.03
-- 개요 : 포피스 iOS 버전 프로토 타입 개발
+- 개요 : iOS 팀을 신설해 포피스 iOS 버전을 처음부터 개발하고 출시
 -  담당 업무 
 1. 포피스 iOS 메인 개발 진행
 1. 팀원간 업무 일정 분배 및 조율
@@ -213,7 +241,7 @@ title: "전체 경력·프로젝트·학술 기록"
 1. 여행 국가 설정 화면 및 코드 개발 – TableView, CollectionView 이용
 #### 사용 기술 : RealmDB, Swift, Today Widget, HTTP, JTAppleCalendar, Swifty JSON, Pods, Git, Svn
 
-<div class="portfolio-gallery" aria-label="포피스 iOS 프로토타입 스크린샷">
+<div class="portfolio-gallery" aria-label="포피스 iOS 앱 스크린샷">
   <a href="/assets/portfolio/image010.jpg"><img src="/assets/portfolio/image010.jpg" alt="포피스 iOS 화면 1"></a>
   <a href="/assets/portfolio/image011.jpg"><img src="/assets/portfolio/image011.jpg" alt="포피스 iOS 화면 2"></a>
   <a href="/assets/portfolio/image012.jpg"><img src="/assets/portfolio/image012.jpg" alt="포피스 iOS 화면 3"></a>
@@ -398,6 +426,10 @@ title: "전체 경력·프로젝트·학술 기록"
 
 <h1 id="수상경력">수상 경력</h1>
 
+- **Quality Culture Board Story Award**, Amazon Web Services, 2026.11 (CHBP Monitor)
+- **APJ Top ~100 Kiro / Q Developer CLI Power User**, AWS APJ Support Engineering, 2025.12
+- **APJ Area of the Year**, AWS APJ Support Engineering, 2025.02
+- **AWSome All-Star**, Amazon Web Services, 2024.12
 - 장려상, 알고리즘 구현, 한국산업기술대학교, 2008.11.20
 
 ----------
@@ -407,7 +439,7 @@ title: "전체 경력·프로젝트·학술 기록"
 - **한양대학교 대학원 컴퓨터공학과 석사 4.14/4.50** (2010년 3월 ~ 2012년 2월)
   - 국방과학연구소 프로젝트 참여 : "클러터 환경에서 장애물에 의한 가림표적 추적 및 다중 표적 추적기법 연구", "적외선 대역의 비균질 클러터 환경 분리/추적 기법 연구"
   - C언어 프로그래밍 수업 교육 조교
-- **한국산업기술대학교 컴퓨터공학과 학사 4.25/4.50** (2006년 3월 ~ 2010년 2월)
+- **한국산업기술대학교 컴퓨터공학과 학사 4.24/4.5** (2006년 3월 ~ 2010년 2월)
   - 졸업작품 : "실시간 스트리밍 기반의 교내방송시스템 (Real-time Streaming based Campus Broadcast System)"
 - 동북고등학교 (2002년 3월 ~ 2005년 2월)
 
@@ -485,10 +517,13 @@ IBM Cloud Pak for Data 를 OpenShift 환경에 통합하는 엔터프라이즈�
 
 ## 글로벌 클라우드 엔지니어로 진화하다
 - 2022년 4월 Amazon Web Services 입사, Cloud Support Engineer (Analytics) 시작
-- 2023년 5월 AWS Certified OpenSearch Subject Matter Expert 인정
+- 2023년 5월 Amazon OpenSearch Service SME (사내 Tier-3 인증)
 - 2023년 10월 Cloud Support Engineer II 승급
+- 2024년 12월 AWSome All-Star, 2025년 2월 APJ Area of the Year, 2025년 12월 APJ Top ~100 Kiro / Q Developer CLI Power User
 - 2026년 2월 AWS Certified Solutions Architect – Associate 취득
-- AWS Analytics (OpenSearch, Kinesis, QuickSight) 전문성을 바탕으로 글로벌 고객의 복잡한 분산 시스템 문제 해결 및 아키텍처 권장사항 제공
+- 2026년 11월 Quality Culture Board Story Award (Kiro 기반 CHBP Monitor)
+- OpenSearch L3 SME로 글로벌 enterprise 고객의 복잡한 분산 시스템 문제 해결 및 아키텍처 권장사항 제공
+- AWS Countdown Premium(CDP) 리전 마이그레이션에서 OpenSearch 담당(복제 계획 검증, 테스트 재현, 프로덕션 컷오버 서버 오류 0건)
 - 영문 기술 커뮤니케이션 및 글로벌 서비스 팀과의 협업 경험 축적
 
 

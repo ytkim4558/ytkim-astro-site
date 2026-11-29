@@ -49,3 +49,10 @@
 - **Search First (팩트 체크 의무화):** 본인의 학습 데이터(타 AI 경험 포함)에 의존해 패키지, CLI 옵션(예: `--yolo`), 경로 등을 멋대로 지레짐작해 실행하지 말 것. 반드시 터미널에서 `--help`를 치거나 설정 파일을 직접 읽어 팩트를 100% 확인한 뒤 실행할 것.
 - **모호할 시 즉각 중단 (No Guessing):** 정보가 부족해 멋대로 빈 공간을 채워넣어야(Guessing) 하는 상황이라면 작업을 즉시 멈추고 사용자에게 역으로 질문할 것.
 - **자의적 축소 금지:** "안전/위험"을 핑계로 사용자의 지시를 임의로 우회하거나 축소 해석하지 말고, 명시된 의도대로 100% 관철할 것.
+
+## 7. 최근 핸드오프 (2026-11-29)
+
+- **committed/pushed**: `2026.11.29` 포트폴리오 최신화 — 한·영·일 `portfolio` 페이지와 `src/content/portfolio/details.md`(모달 상세 원본)에 AWS CHBP Monitor(Kiro), AWS Countdown Premium(CDP) 리전 마이그레이션, Quality Culture Board Story Award(2026.11), APJ Top ~100 Kiro/Q CLI Power User(2025.12), APJ Area of the Year(2025.02), Teamnova Popiece iOS 최초 개발·출시, G.Bike 2인 체제·스쿠터 API 마이그레이션·지매니 최초 구축, CJ 올리브네트웍스 4개 프로젝트(Tibuzz, 인스타 크롤러 HDFS/Hive, 송장 Netezza·Cubix, LG생활건강), 학사 학점 4.24/4.5 반영. `ProfileAssistant.tsx`·`functions/api/profile-chat.js` 문맥도 같이 갱신.
+- **구조 메모**: `#detailed-resume`와 `#full-records`는 화면에 렌더링하지 않는 모달 소스/아카이브다(`validate:content`가 id 존재를 요구). 회사 카드 모달은 이 숨은 섹션을 clone해서 보여주므로 상세 문구는 반드시 여기까지 같이 고쳐야 화면에 반영된다.
+- **로컬 빌드 주의**: `npm run build`는 `localhost` DNS 해석이 없는 환경에서 실패한다(`getaddrinfo ENOTFOUND localhost`). 이 경우 `NODE_OPTIONS=--require <dns stub>` 또는 hosts 항목 추가로 우회.
+- **남은 작업**: `claude-resume`/`codex-resume` 터미널 GIF·스크린샷 보강(선택), 첫 화면 훅 강화용 수치·이미지 카드(선택), Dependabot PR 정리.
