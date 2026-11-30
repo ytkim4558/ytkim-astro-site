@@ -137,6 +137,8 @@ function propertyPlainText(page, name) {
   if (value.type === 'title') return richTextToPlain(value.title).trim();
   if (value.type === 'rich_text') return richTextToPlain(value.rich_text).trim();
   if (value.type === 'select') return String(value.select?.name ?? '').trim();
+  // Notion's newer "Status" property type names the same idea differently.
+  if (value.type === 'status') return String(value.status?.name ?? '').trim();
   if (value.type === 'formula' && value.formula?.type === 'string') return value.formula.string ?? '';
   return '';
 }

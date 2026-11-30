@@ -84,8 +84,21 @@ export async function queryDatabase(config, options = {}) {
 
   const pages = [];
   let cursor;
-  let sorts = config.dateProperty === null ? null : [{ property: config.dateProperty ?? 'Date', direction: 'descending' }];
-  let retriedWithoutSorts = false;
+
+  // Notion rejects a query with a 400 when a property in `sorts` or `filter`
+  // is missing or has a different type (e.g. Status is a status property, not
+  // a select). Both are conveniences: rows are always filtered locally by
+  // pageToPost, so step down to a plainer query instead of failing.
+  const attempts = [
+    {
+      sorts: config.dateProperty === null ? null : [{ property: config.dateProperty ?? 'Date', direction: 'descending' }],
+      filter: filter ?? publishedFilter({ statusProperty, statuses }),
+    },
+    { sorts: null, filter: filter ?? publishedFilter({ statusProperty, statuses }) },
+    { sorts: null, filter: null },
+  ];
+
+  let attempt = 0;
 
   for (let page = 0; page < maxPages; page += 1) {
     const request = () =>
@@ -96,25 +109,21 @@ export async function queryDatabase(config, options = {}) {
         apiBase: config.apiBase,
         method: 'POST',
         body: {
-          filter: filter ?? publishedFilter({ statusProperty, statuses }),
-          ...(sorts ? { sorts } : {}),
+          ...(attempts[attempt].filter ? { filter: attempts[attempt].filter } : {}),
+          ...(attempts[attempt].sorts ? { sorts: attempts[attempt].sorts } : {}),
           page_size: pageSize,
           ...(cursor ? { start_cursor: cursor } : {}),
         },
       });
 
     let payload;
-    try {
-      payload = await request();
-    } catch (error) {
-      // A sort on a property the database does not have comes back as a 400.
-      // The site only needs the rows, so retry once without sorting.
-      if (!retriedWithoutSorts && sorts && error?.status === 400) {
-        retriedWithoutSorts = true;
-        sorts = null;
+    for (;;) {
+      try {
         payload = await request();
-      } else {
-        throw error;
+        break;
+      } catch (error) {
+        if (error?.status !== 400 || attempt >= attempts.length - 1) throw error;
+        attempt += 1;
       }
     }
 

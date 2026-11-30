@@ -311,6 +311,40 @@ await test('honours a custom status list and property names', async () => {
   assert.deepEqual(JSON.parse(calls[0].init.body).filter, { property: 'State', select: { equals: 'Published' } });
 });
 
+await test('accepts a status-type Status property', () => {
+  const page = notionPage({ id: 'page-status', title: 'Status property note', status: '발행됨', slug: 'status-prop' });
+  page.properties.Status = { type: 'status', status: { name: '발행됨' } };
+  const post = pageToPost(page, { properties: testConfig.properties, statuses: testConfig.statuses });
+  assert.ok(post);
+  assert.equal(post.slug, 'status-prop');
+
+  page.properties.Status = { type: 'status', status: { name: '초안' } };
+  assert.equal(pageToPost(page, { properties: testConfig.properties, statuses: testConfig.statuses }), null);
+});
+
+await test('retries without sorts, then without filter, when Notion rejects a query', async () => {
+  const bodies = [];
+  let calls = 0;
+  const fetchImpl = async (_url, init) => {
+    calls += 1;
+    bodies.push(JSON.parse(init.body));
+    if (calls === 1) return new Response(JSON.stringify({ message: 'Could not find sort property' }), { status: 400 });
+    if (calls === 2) return new Response(JSON.stringify({ message: 'Could not find filter property' }), { status: 400 });
+    return new Response(JSON.stringify({ object: 'list', results: pageFixtures, has_more: false, next_cursor: null }), {
+      status: 200,
+      headers: { 'content-type': 'application/json' },
+    });
+  };
+
+  const { posts } = await loadPublishedPosts(testConfig, { fetchImpl, cache: new MemoryCache() });
+  assert.equal(calls, 3);
+  assert.ok(bodies[0].sorts && bodies[0].filter, 'first attempt uses sorts + filter');
+  assert.equal(bodies[1].sorts, undefined, 'second attempt drops sorts');
+  assert.ok(bodies[1].filter, 'second attempt keeps the filter');
+  assert.equal(bodies[2].filter, undefined, 'third attempt drops the filter too');
+  assert.equal(posts.length, 3, 'rows are still filtered locally by status');
+});
+
 const failed = results.filter((result) => !result.ok);
 console.log(`\n${results.length - failed.length}/${results.length} passed`);
 if (failed.length > 0) {
