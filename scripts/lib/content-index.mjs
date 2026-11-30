@@ -71,5 +71,5 @@ export function dynamicTargets(repoRoot) {
 }
 
 export function hasWorkerBundle(repoRoot) {
-  return existsSync(join(repoRoot, 'dist', '_worker.js', 'index.js'));
+  return existsSync(join(repoRoot, 'dist', '_worker.js'));
 }

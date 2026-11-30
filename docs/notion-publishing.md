@@ -61,7 +61,7 @@ Cloudflare Dashboard → **Workers & Pages → ytkim4558 → Settings → Variab
 
 환경변수를 추가한 뒤에는 **Redeploy**(또는 아무 커밋 push)가 한 번 필요합니다. 그 다음부터는 노션만 고치면 됩니다.
 
-> 배포 산출물은 `dist/_worker.js` + `dist/_routes.json` 구조의 **Pages advanced mode**입니다. 워크플로(`.github/workflows/cloudflare-pages.yml`)는 그대로 `wrangler pages deploy dist`를 씁니다.
+> 배포 산출물은 `dist/_worker.js`(단일 번들) + `dist/_routes.json` 구조의 **Pages advanced mode**입니다. 서버 코드가 `/_worker.js/...` 경로로 공개되지 않도록 워커를 한 파일로 번들합니다. 워크플로(`.github/workflows/cloudflare-pages.yml`)는 그대로 `wrangler pages deploy dist`를 씁니다.
 
 ## 4. 동작 방식
 

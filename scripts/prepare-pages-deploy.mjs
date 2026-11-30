@@ -3,20 +3,25 @@
 // `wrangler pages deploy dist` workflow keeps working:
 //
 //   dist/index.html, dist/_astro/*, ...   static assets (from dist/client)
-//   dist/_worker.js/index.js + chunks     Astro's on-demand renderer (from dist/server)
+//   dist/_worker.js                       Astro's on-demand renderer, bundled to one file
 //   dist/_routes.json                     every request goes to the worker, which
 //                                         serves static assets through env.ASSETS
+//
+// The worker is bundled into a single `_worker.js` file on purpose: with the
+// `_worker.js/` directory form Pages also uploads the server modules as static
+// assets, which would publish the server code at /_worker.js/...
 //
 // `_routes.json` uses `/*` because the Korean post route is a single-segment
 // catch-all (`/[slug]/`), which cannot be expressed as a Pages include rule.
 import { existsSync, mkdirSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { build } from 'esbuild';
 
 const root = new URL('../', import.meta.url).pathname.replace(/^\/([A-Za-z]:\/)/, '$1');
 const dist = join(root, 'dist');
 const clientDir = join(dist, 'client');
 const serverDir = join(dist, 'server');
-const workerDir = join(dist, '_worker.js');
+const staging = join(dist, '.worker-staging');
 
 if (!existsSync(clientDir) || !existsSync(serverDir)) {
   throw new Error(
@@ -33,24 +38,22 @@ for (const entry of readdirSync(clientDir)) {
 }
 rmSync(clientDir, { recursive: true, force: true });
 
-// 2. Move the server bundle under _worker.js/ so it is uploaded as worker code,
-//    never as a public static file. Pages treats a _worker.js directory's
-//    index.js as the entry, and relative imports keep working.
-mkdirSync(workerDir, { recursive: true });
+// 2. Move the adapter's server bundle aside for bundling.
+rmSync(staging, { recursive: true, force: true });
+mkdirSync(staging, { recursive: true });
 for (const entry of readdirSync(serverDir)) {
   if (entry === 'wrangler.json' || entry.endsWith('.map')) continue;
   const from = join(serverDir, entry);
-  const to = join(workerDir, entry === 'entry.mjs' ? 'entry.js' : entry);
-  rmSync(to, { recursive: true, force: true });
+  const to = join(staging, entry === 'entry.mjs' ? 'entry.js' : entry);
   renameSync(from, to);
 }
 rmSync(serverDir, { recursive: true, force: true });
 
-// 3. Wrap the adapter entry: hashed /_astro assets get the same immutable
-//    cache header the adapter writes into _headers, which Pages no longer
-//    applies once every request is routed through the worker.
+// 3. Bundle the worker into a single file. The wrapper re-applies the immutable
+//    cache header for hashed /_astro assets, which Pages stops applying once
+//    every request is routed through the worker.
 writeFileSync(
-  join(workerDir, 'index.js'),
+  join(staging, 'wrapper.js'),
   `import handler from './entry.js';
 
 const IMMUTABLE_PREFIX = '/_astro/';
@@ -68,6 +71,20 @@ export default {
 };
 `,
 );
+
+await build({
+  entryPoints: [join(staging, 'wrapper.js')],
+  outfile: join(dist, '_worker.js'),
+  bundle: true,
+  format: 'esm',
+  platform: 'neutral',
+  target: 'es2022',
+  external: ['cloudflare:*', 'node:*'],
+  legalComments: 'none',
+  logLevel: 'warning',
+});
+
+rmSync(staging, { recursive: true, force: true });
 
 // The adapter leaves a Wrangler "deploy configuration" redirect pointing at
 // dist/server/wrangler.json (a Workers deploy layout). It would make

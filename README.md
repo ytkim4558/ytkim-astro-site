@@ -38,8 +38,9 @@ Rendered per request (`export const prerender = false`):
 | `/api/profile-chat` | Workers AI (or Gemini) profile Q&A |
 
 `npm run build` rearranges the adapter output (`dist/client` + `dist/server`) into a Cloudflare Pages
-advanced-mode directory: static assets at `dist/` plus `dist/_worker.js/` and `dist/_routes.json`, so
-`wrangler pages deploy dist` keeps deploying the same Pages project.
+advanced-mode directory: static assets at `dist/`, one bundled `dist/_worker.js`, and `dist/_routes.json`,
+so `wrangler pages deploy dist` keeps deploying the same Pages project. The worker is bundled to a single
+file so Pages never uploads the server modules as public assets.
 
 ## Cloudflare Pages
 
