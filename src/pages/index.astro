@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import NotionNotesEnhancement from '../components/NotionNotesEnhancement.astro';
 
 import { getCollection } from 'astro:content';
 
@@ -66,4 +67,5 @@ const formatDate = (date: Date) => {
       </article>
     ))}
   </main>
+  <NotionNotesEnhancement target="home" />
 </BaseLayout>

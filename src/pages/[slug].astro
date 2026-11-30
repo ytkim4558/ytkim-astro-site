@@ -1,24 +1,17 @@
 ---
-import { getCollection, render } from 'astro:content';
-import PostLayout from '../layouts/PostLayout.astro';
+export const prerender = false;
 
-export async function getStaticPaths() {
-  const posts = await getCollection('posts', ({ data }) => !data.draft);
-  return posts.map((post) => ({
-    params: { slug: post.id.replace(/\.(md|mdx)$/, '').toLowerCase() },
-    props: { post },
-  }));
+import { env } from 'cloudflare:workers';
+import PostPage from '../components/PostPage.astro';
+import { resolvePostPage } from '../lib/post-page.js';
+
+const result = await resolvePostPage(Astro.params.slug, env);
+if (result.notFound) {
+  Astro.response.status = 404;
 }
-
-const { post } = Astro.props;
-const { Content } = await render(post);
+if (result.source === 'notion') {
+  Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=60');
+}
 ---
 
-<PostLayout
-  title={post.data.title}
-  description={post.data.description}
-  pubDate={post.data.pubDate}
-  tags={post.data.tags}
->
-  <Content />
-</PostLayout>
+<PostPage result={result} />

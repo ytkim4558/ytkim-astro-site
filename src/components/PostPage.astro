@@ -1,0 +1,31 @@
+---
+import PostLayout from '../layouts/PostLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NotFoundSection from './NotFoundSection.astro';
+
+interface Props {
+  result: {
+    notFound: boolean;
+    Content: any;
+    html: string;
+    title: string;
+    description?: string;
+    pubDate: Date;
+    tags: string[];
+    notionUrl?: string;
+  };
+}
+
+const { result } = Astro.props;
+const MarkdownContent = result.Content;
+---
+
+{result.notFound ? (
+  <BaseLayout title="404 | Yongtak Kim">
+    <NotFoundSection />
+  </BaseLayout>
+) : (
+  <PostLayout title={result.title} description={result.description} pubDate={result.pubDate} tags={result.tags}>
+    {MarkdownContent ? <MarkdownContent /> : <Fragment set:html={result.html} />}
+  </PostLayout>
+)}

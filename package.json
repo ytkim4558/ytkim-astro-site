@@ -5,17 +5,21 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev --host 0.0.0.0",
-    "build": "astro build",
+    "build": "astro build && node scripts/prepare-pages-deploy.mjs",
     "validate:locales": "node scripts/validate-locales.mjs",
     "validate:links": "node scripts/validate-links.mjs",
     "validate:content": "node scripts/validate-content-reachability.mjs",
     "validate:ui": "node scripts/validate-ui.mjs",
-    "validate": "npm run validate:locales && npm run validate:links && npm run validate:content && npm run validate:ui",
+    "validate": "npm run validate:locales && npm run validate:links && npm run validate:content && npm run validate:ui && npm run validate:ssr",
     "preview": "astro preview --host 0.0.0.0",
     "cf:preview": "npm run build && wrangler pages dev dist",
-    "cf:deploy": "npm run build && wrangler pages deploy dist --project-name ytkim4558"
+    "cf:deploy": "npm run build && wrangler pages deploy dist --project-name ytkim4558",
+    "test:notion": "node scripts/test-notion-map.mjs",
+    "validate:ssr": "node scripts/validate-ssr.mjs",
+    "test": "node scripts/test-notion-map.mjs"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^14.4.9",
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/react": "^7.1.9",
     "astro": "^7.4.13",
