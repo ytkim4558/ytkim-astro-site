@@ -17,7 +17,7 @@ const DEFAULT_AI_MODEL = '@cf/google/gemma-4-26b-a4b-it';
 const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
 const MAX_INPUT_CHARS = 420;
 const MAX_HISTORY_TURNS = 4;
-const MAX_OUTPUT_TOKENS = 260;
+const MAX_OUTPUT_TOKENS = 1200; // reasoning models spend tokens before the answer
 
 const SYSTEM_PROMPT = [
   'You are a concise Korean profile assistant for Yongtak Kim (김용탁), a cloud support engineer.',
@@ -63,7 +63,7 @@ function extractGeminiText(payload) {
   return chunks.join('\n').trim();
 }
 
-async function answerWithWorkersAi(ai, model, question, history, debug) {
+async function answerWithWorkersAi(ai, model, question, history) {
   const messages = [
     { role: 'system', content: `${SYSTEM_PROMPT}\n\n${profileContext()}` },
     ...history.map((message) => ({ role: message.role, content: message.content })),
@@ -76,12 +76,22 @@ async function answerWithWorkersAi(ai, model, question, history, debug) {
     temperature: 0.4,
   });
 
-  if (debug) debug.raw = JSON.stringify(result)?.slice(0, 700);
-  const answer = typeof result === 'string' ? result : typeof result?.response === 'string' ? result.response : '';
+  // Newer Workers AI text models answer in OpenAI chat.completion shape
+  // ({ choices: [{ message: { content } }] }) instead of { response }.
+  const choice = result?.choices?.[0]?.message;
+  const answer = typeof result === 'string'
+    ? result
+    : typeof result?.response === 'string'
+      ? result.response
+      : typeof choice?.content === 'string' && choice.content
+        ? choice.content
+        : typeof choice?.reasoning_content === 'string'
+          ? choice.reasoning_content
+          : '';
   return answer.trim();
 }
 
-async function answerWithGemini(apiKey, model, question, history, debug) {
+async function answerWithGemini(apiKey, model, question, history) {
   const contents = history.map((message) => ({
     role: message.role === 'user' ? 'user' : 'model',
     parts: [{ text: message.content }],
@@ -98,7 +108,7 @@ async function answerWithGemini(apiKey, model, question, history, debug) {
     }),
   });
 
-  if (!response.ok) { if (debug) debug.geminiStatus = response.status; return ''; }
+  if (!response.ok) return '';
   return extractGeminiText(await response.json());
 }
 
@@ -123,15 +133,12 @@ export async function POST({ request }) {
 
   // Each provider gets its own try: a retired model id or an outage on one
   // provider must not stop the next one from answering.
-  let debug = { ai: !!ai, gemini: !!geminiKey };
   if (ai) {
     const model = env?.PROFILE_CHAT_MODEL || DEFAULT_AI_MODEL;
     try {
-      const answer = await answerWithWorkersAi(ai, model, question, history, debug);
+      const answer = await answerWithWorkersAi(ai, model, question, history);
       if (answer) return json(200, { answer, source: 'workers-ai', model });
-      debug.aiEmpty = true;
     } catch (error) {
-      debug.aiError = String(error && error.message || error);
       console.warn('[profile-chat] workers ai call failed', error);
     }
   }
@@ -139,15 +146,14 @@ export async function POST({ request }) {
   if (geminiKey) {
     const model = env?.GEMINI_PROFILE_MODEL || DEFAULT_GEMINI_MODEL;
     try {
-      const answer = await answerWithGemini(geminiKey, model, question, history, debug);
+      const answer = await answerWithGemini(geminiKey, model, question, history);
       if (answer) return json(200, { answer, source: 'gemini-generate-content', model });
     } catch (error) {
-      debug.geminiError = String(error && error.message || error);
       console.warn('[profile-chat] gemini call failed', error);
     }
   }
 
-  return json(502, { error: 'no model answered', fallback: 'local-index', debug });
+  return json(502, { error: 'no model answered', fallback: 'local-index' });
 }
 
 export function ALL() {
