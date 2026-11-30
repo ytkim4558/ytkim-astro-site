@@ -6,17 +6,18 @@ import { getCollection } from 'astro:content';
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 
-const formatDate = (date: Date) => new Intl.DateTimeFormat('ko-KR', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-}).format(date);
+const formatDate = (date: Date) => {
+  const year = date.getFullYear();
+  const month = `${date.getMonth() + 1}`.padStart(2, '0');
+  const day = `${date.getDate()}`.padStart(2, '0');
+  return `${year}.${month}.${day}`;
+};
 ---
 
 <BaseLayout title="Yongtak Kim Engineering Notes">
   <section class="page-hero">
     <div class="hero-inner">
-      <p class="eyebrow">Cloud Analytics · AI Workflow · Portfolio</p>
+      <p class="eyebrow">Cloud Analytics / AI Workflow / Portfolio</p>
       <h1>운영 현장에서 얻은 문제 해결 패턴을 도구와 기록으로 남깁니다</h1>
       <p class="hero-description">
         Amazon OpenSearch 지원 경험, 데이터 플랫폼 구축 이력, AI 에이전트 기반 자동화 실험을 실제 작업 사례 중심으로 정리한 기술 포트폴리오입니다.
@@ -47,13 +48,20 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('ko-KR', {
     </a>
   </section>
 
-  <main class="post-list">
+  <main class="post-list" aria-label="Engineering notes">
     {posts.map((post) => (
       <article class="post-list-item">
         <a href={`/${post.id.replace(/\.(md|mdx)$/, '').toLowerCase()}/`}>
-          <span>{formatDate(post.data.pubDate)} · {post.data.tags.join(' · ')}</span>
-          <strong>{post.data.title}</strong>
-          {post.data.description && <p>{post.data.description}</p>}
+          <span class="post-date">{formatDate(post.data.pubDate)}</span>
+          <div>
+            <strong>{post.data.title}</strong>
+            {post.data.description && <p>{post.data.description}</p>}
+            {post.data.tags.length > 0 && (
+              <span class="tag-row">
+                {post.data.tags.map((tag) => <span class="tag-chip">{tag}</span>)}
+              </span>
+            )}
+          </div>
         </a>
       </article>
     ))}

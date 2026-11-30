@@ -18,24 +18,59 @@ const navItems = [
   [localizePath('/tags/', locale), labels.tags],
 ];
 const htmlLang = locale === 'ja' ? 'ja' : locale === 'en' ? 'en' : 'ko';
+const homePath = locale === 'ko' ? '/' : `/${locale}/`;
 ---
 
 <!doctype html>
-<html lang={htmlLang}>
+<html lang={htmlLang} data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#080b10" media="(prefers-color-scheme: dark)" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700;800;900&family=Noto+Sans+KR:wght@400;700;800;900&display=swap" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        var theme = 'light';
+        try {
+          var stored = localStorage.getItem('theme');
+          if (stored === 'dark' || stored === 'light') {
+            theme = stored;
+          } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            theme = 'dark';
+          }
+        } catch (error) {
+          theme = 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
     <title>{title}</title>
   </head>
   <body>
     <div class="site-shell">
       <header class="site-header">
         <nav class="site-nav" aria-label="Primary navigation">
-          <a class="brand" href={localizePath('/', locale)}>Yongtak Notes</a>
+          <a class="brand" href={homePath}>
+            <span class="brand-mark" aria-hidden="true">YK</span>
+            <span class="brand-text">
+              <span class="brand-name">Yongtak Kim</span>
+              <span class="brand-role">Engineering Notes</span>
+            </span>
+          </a>
           <div class="nav-links">
             {navItems.map(([href, label]) => (
               <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>
@@ -48,12 +83,66 @@ const htmlLang = locale === 'ja' ? 'ja' : locale === 'en' ? 'en' : 'ko';
               </a>
             ))}
           </div>
+          <button
+            class="theme-toggle"
+            type="button"
+            data-theme-toggle
+            aria-label="Toggle dark mode"
+            aria-pressed="false"
+            title="Toggle dark mode"
+          >
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.5 13.2A8.2 8.2 0 0 1 10.8 3.5a8.2 8.2 0 1 0 9.7 9.7Z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5" />
+            </svg>
+          </button>
         </nav>
       </header>
       <slot />
       <footer class="site-footer">
-        Yongtak Kim Engineering Notes
+        <div class="footer-inner">
+          <span>© 2026 Yongtak Kim</span>
+          <span class="footer-meta">Cloud Analytics / OpenSearch SME / AI Workflow</span>
+          <div class="footer-links">
+            <a href="https://github.com/ytkim4558/">GitHub</a>
+            <a href="https://www.linkedin.com/in/yongtak-kim-b7553727/">LinkedIn</a>
+          </div>
+        </div>
       </footer>
     </div>
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var buttons = document.querySelectorAll('[data-theme-toggle]');
+
+        function syncButtons() {
+          var isDark = root.dataset.theme === 'dark';
+          buttons.forEach(function (button) {
+            button.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+            button.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+            button.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+          });
+        }
+
+        buttons.forEach(function (button) {
+          button.addEventListener('click', function () {
+            var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+            root.dataset.theme = next;
+            root.style.colorScheme = next;
+            try {
+              localStorage.setItem('theme', next);
+            } catch (error) {
+              /* storage is optional */
+            }
+            syncButtons();
+          });
+        });
+
+        syncButtons();
+      })();
+    </script>
   </body>
 </html>

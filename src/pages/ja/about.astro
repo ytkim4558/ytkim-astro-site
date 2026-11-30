@@ -16,10 +16,25 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   <section class="section-panel">
     <p class="eyebrow">Focus</p>
     <h2>現在の専門領域</h2>
-    <ul>
-      <li>AWS Analytics Support: Amazon OpenSearch Service、Kinesis、QuickSight。</li>
-      <li>大規模OpenSearchクラスタの安定化、シャード設計、インシデント調査、エスカレーション。</li>
-      <li>AIエージェントを活用したサポート業務、セッション復旧、ナレッジ検索の自動化。</li>
-    </ul>
+    <p class="section-lead">顧客課題の診断から運用自動化までを一つの流れで担当しています。</p>
+    <div class="section-body">
+      <div class="case-grid">
+        <article class="case-card">
+          <h4>AWS Analytics Support</h4>
+          <p>Amazon OpenSearch Service、Kinesis、QuickSightの顧客技術支援とescalation。</p>
+          <div class="case-meta"><span>OpenSearch</span><span>Kinesis</span><span>QuickSight</span></div>
+        </article>
+        <article class="case-card">
+          <h4>OpenSearch運用</h4>
+          <p>大規模クラスタの安定化、shard設計、インシデント調査、escalation。</p>
+          <div class="case-meta"><span>Cluster</span><span>Shard</span><span>Incident</span></div>
+        </article>
+        <article class="case-card wide">
+          <h4>AIエージェント活用</h4>
+          <p>サポート業務、セッション復旧、ナレッジ検索の自動化をAIエージェントとMCPで設計。</p>
+          <div class="case-meta"><span>MCP</span><span>Session recovery</span><span>Knowledge search</span></div>
+        </article>
+      </div>
+    </div>
   </section>
 </BaseLayout>

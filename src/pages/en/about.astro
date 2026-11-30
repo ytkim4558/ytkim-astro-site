@@ -18,27 +18,60 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <p>My work centers on customer troubleshooting, analytics workload support, and turning repeated support engineering decisions into reliable AI-assisted workflows. I started from mobile app and backend product development, then expanded into image processing, data platforms, cloud analytics, and AI-agent tooling.</p>
 
     <h2>What I Work On</h2>
-    <ul>
-      <li>OpenSearch customer issue analysis and troubleshooting</li>
-      <li>Analytics support across AWS services</li>
-      <li>Support-agent persona design and verification rules</li>
-      <li>MCP-based workflows that connect Slack, Outlook, wiki knowledge, ticket search, and local tools</li>
-      <li>Developer productivity tools for AI-agent session search, handoff, and documentation</li>
-    </ul>
+    <div class="chip-row">
+      <span class="chip">OpenSearch customer issue analysis</span>
+      <span class="chip">Analytics support across AWS services</span>
+      <span class="chip">Support-agent persona design</span>
+      <span class="chip">MCP workflows for Slack, Outlook, wiki, and tickets</span>
+      <span class="chip">AI-agent session search and handoff tools</span>
+    </div>
 
     <h2>Selected Tools</h2>
-    <ul>
-      <li><a href="https://github.com/ytkim4558/claude-resume">claude-resume</a>: LLM-summary-based TUI for finding and resuming Claude Code sessions</li>
-      <li><a href="https://github.com/ytkim4558/codex-resume">codex-resume</a>: Windows-friendly TUI for searching and resuming OpenAI Codex CLI sessions</li>
-      <li><a href="https://github.com/ytkim4558/linkedin-posting-mcp">linkedin-posting-mcp</a>: local MCP server for user-approved LinkedIn posting workflows</li>
-    </ul>
+    <div class="project-grid">
+      <article class="project-card">
+        <div class="project-head">
+          <h3>claude-resume</h3>
+          <span class="project-meta">Python · Textual</span>
+        </div>
+        <p>LLM-summary-based TUI for finding and resuming Claude Code sessions.</p>
+        <p><a class="answer-link" href="https://github.com/ytkim4558/claude-resume">Repository →</a></p>
+      </article>
+      <article class="project-card">
+        <div class="project-head">
+          <h3>codex-resume</h3>
+          <span class="project-meta">Node.js</span>
+        </div>
+        <p>Windows-friendly TUI for searching and resuming OpenAI Codex CLI sessions.</p>
+        <p><a class="answer-link" href="https://github.com/ytkim4558/codex-resume">Repository →</a></p>
+      </article>
+      <article class="project-card wide">
+        <div class="project-head">
+          <h3>linkedin-posting-mcp</h3>
+          <span class="project-meta">MCP</span>
+        </div>
+        <p>Local MCP server for user-approved LinkedIn posting workflows.</p>
+        <p><a class="answer-link" href="https://github.com/ytkim4558/linkedin-posting-mcp">Repository →</a></p>
+      </article>
+    </div>
 
     <h2>Contact</h2>
-    <ul>
-      <li>GitHub: <a href="https://github.com/ytkim4558/">ytkim4558</a></li>
-      <li>LinkedIn: <a href="https://www.linkedin.com/in/yongtak-kim-b7553727/">Yongtak Kim</a></li>
-      <li>Email: ytkim4558@gmail.com</li>
-    </ul>
+    <div class="fact-grid">
+      <article class="fact-card">
+        <span class="fact-label">GitHub</span>
+        <strong><a href="https://github.com/ytkim4558/">ytkim4558</a></strong>
+        <p>Tools and site source.</p>
+      </article>
+      <article class="fact-card">
+        <span class="fact-label">LinkedIn</span>
+        <strong><a href="https://www.linkedin.com/in/yongtak-kim-b7553727/">Yongtak Kim</a></strong>
+        <p>Career and current role.</p>
+      </article>
+      <article class="fact-card">
+        <span class="fact-label">Email</span>
+        <strong>ytkim4558@gmail.com</strong>
+        <p>For collaboration and questions.</p>
+      </article>
+    </div>
     <p><a href="/portfolio/">View the detailed Korean portfolio and project archive</a></p>
   </article>
 </BaseLayout>

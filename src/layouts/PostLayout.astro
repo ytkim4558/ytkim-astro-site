@@ -22,10 +22,17 @@ const formattedDate = new Intl.DateTimeFormat(dateLocale, {
 <BaseLayout title={`${title} | Yongtak Kim Engineering Notes`} description={description}>
   <header class="post-hero">
     <div class="hero-inner">
-      <p class="eyebrow">{tags.join(' · ') || 'Engineering Notes'}</p>
+      <p class="eyebrow">{tags[0] ?? 'Engineering Notes'}</p>
       <h1>{title}</h1>
       {description && <p class="hero-description">{description}</p>}
-      <p class="hero-description">{formattedDate}</p>
+      <div class="post-meta">
+        <time datetime={pubDate.toISOString()}>{formattedDate}</time>
+        {tags.length > 0 && (
+          <span class="tag-row">
+            {tags.map((tag) => <span class="tag-chip">{tag}</span>)}
+          </span>
+        )}
+      </div>
     </div>
   </header>
 

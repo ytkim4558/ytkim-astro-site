@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PortfolioModal from '../components/PortfolioModal.astro';
 import { getEntry, render } from 'astro:content';
 
 const details = await getEntry('portfolio', 'details');
@@ -25,89 +26,97 @@ const { Content } = await render(details);
     </div>
   </section>
 
-  <section class="card-grid">
-    <article class="feature-card">
-      <span>10+ yrs</span>
-      <strong>Software / Data Platform</strong>
-      <p>앱, 서버, DB, 검색·분석 플랫폼까지 제품과 운영 양쪽의 문제를 직접 다뤘습니다.</p>
-    </article>
-    <article class="feature-card">
-      <span>4+ yrs</span>
-      <strong>AWS Analytics Support</strong>
-      <p>OpenSearch, Kinesis, QuickSight 고객 이슈를 진단하고 서비스팀 협업과 escalation을 수행했습니다.</p>
-    </article>
-    <article class="feature-card">
-      <span>2026</span>
-      <strong>AI Workflow Tooling</strong>
-      <p>세션 복구, 지원 케이스 정리, 문서 검증을 AI 에이전트와 MCP 기반 흐름으로 실험합니다.</p>
-    </article>
-    <article class="feature-card">
-      <span>CS M.S.</span>
-      <strong>컴퓨터공학 석사</strong>
-      <p>컴퓨터공학 학사·석사 기반 위에서 컴퓨터 비전, 패턴 인식, 영상처리 연구와 제품 개발을 이어왔습니다.</p>
-    </article>
+  <section class="stat-strip" aria-label="Career at a glance">
+    <div class="stat-grid">
+      <article class="stat-card">
+        <span class="stat-label">Experience</span>
+        <p class="stat-value">10+<small>yrs</small></p>
+        <p class="stat-note">앱, 서버, DB, 검색·분석 플랫폼까지 제품과 운영 양쪽을 직접 다뤘습니다.</p>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">AWS Analytics</span>
+        <p class="stat-value">4+<small>yrs</small></p>
+        <p class="stat-note">OpenSearch, Kinesis, QuickSight 고객 이슈 진단과 서비스팀 escalation.</p>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">AI Workflow</span>
+        <p class="stat-value">2026</p>
+        <p class="stat-note">세션 복구, 지원 케이스 정리, 문서 검증을 AI 에이전트와 MCP로 자동화.</p>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Education</span>
+        <p class="stat-value">CS<small>M.S.</small></p>
+        <p class="stat-note">컴퓨터공학 학사·석사, 컴퓨터 비전·패턴 인식·영상처리 연구.</p>
+      </article>
+    </div>
   </section>
 
-  <section class="career-showcase" aria-label="Career timeline">
+  <section id="career" class="career-showcase" aria-label="Career timeline">
     <div class="showcase-heading">
       <p class="eyebrow">Career Timeline</p>
       <h2>제품에서 플랫폼, 클라우드 운영까지 이어진 경력</h2>
-      <p>각 회사에서 맡았던 역할을 로고와 함께 빠르게 훑고, 아래 상세 기록에서 근거를 확인할 수 있게 구성했습니다.</p>
+      <p>각 회사에서 맡았던 역할을 로고와 함께 빠르게 훑고, 카드를 누르면 상세 기록을 확인할 수 있습니다.</p>
     </div>
-    <div class="company-rail">
-      <a class="company-card featured" href="#detail-aws" data-portfolio-modal data-modal-title="Amazon Web Services" data-modal-meta="2022 - Present · OpenSearch SME / Analytics Support" data-modal-body="Amazon OpenSearch Service L3 SME로 대규모 production cluster 안정화와 service team escalation을 맡고, Kiro 기반 CHBP Monitor, AWS Countdown Premium(CDP) 리전 마이그레이션, AI 지원 워크플로 자동화를 수행했습니다.">
-        <img src="/assets/images/company/aws.svg" alt="AWS logo">
-        <span>2022 - Present</span>
-        <strong>Amazon Web Services</strong>
-        <p>
-          <span class="company-intro">글로벌 클라우드 서비스 기업</span>
-          <span class="company-work">OpenSearch L3 SME로 production cluster 안정화·escalation을 담당하고, CHBP Monitor와 CDP 리전 마이그레이션을 이끌었습니다.</span>
-        </p>
+    <div class="timeline">
+      <a class="timeline-item featured" href="#detail-aws" data-portfolio-modal data-modal-title="Amazon Web Services" data-modal-meta="2022 - Present / OpenSearch SME / Analytics Support" data-modal-body="Amazon OpenSearch Service L3 SME로 대규모 production cluster 안정화와 service team escalation을 맡고, Kiro 기반 CHBP Monitor, AWS Countdown Premium(CDP) 리전 마이그레이션, AI 지원 워크플로 자동화를 수행했습니다.">
+        <span class="timeline-period">2022 - 현재<em class="badge-now">Current</em></span>
+        <span class="timeline-logo"><img src="/assets/images/company/aws.svg" alt="AWS logo"></span>
+        <span class="timeline-body">
+          <span class="timeline-title">Amazon Web Services</span>
+          <span class="timeline-intro">글로벌 클라우드 서비스 기업</span>
+          <span class="timeline-work">OpenSearch L3 SME로 production cluster 안정화·escalation을 담당하고, CHBP Monitor와 CDP 리전 마이그레이션을 이끌었습니다.</span>
+        </span>
+        <span class="timeline-hint" aria-hidden="true">→</span>
       </a>
-      <a class="company-card" href="#detail-cj" data-portfolio-modal data-modal-title="CJ OliveNetworks" data-modal-meta="2019 - 2022 · Data Platform Senior Engineer" data-modal-body="CJ ENM 빅데이터 플랫폼의 IBM Cloud Pak for Data / OpenShift 마이그레이션, CP4D API 변경, Kubernetes project 생성 흐름, Solr/MongoDB/Redis/Impala/Hive 운영을 담당했습니다.">
-        <img src="/assets/images/company/cj-olive.svg" alt="CJ OliveNetworks logo">
-        <span>2019 - 2022</span>
-        <strong>CJ OliveNetworks</strong>
-        <p>
-          <span class="company-intro">CJ 그룹 ICT 전문기업</span>
-          <span class="company-work">CJ ENM 빅데이터 플랫폼을 OpenShift와 IBM Cloud Pak for Data 기반으로 이전하고 데이터 서비스를 운영했습니다.</span>
-        </p>
+      <a class="timeline-item" href="#detail-cj" data-portfolio-modal data-modal-title="CJ OliveNetworks" data-modal-meta="2019 - 2022 / Data Platform Senior Engineer" data-modal-body="CJ ENM 빅데이터 플랫폼의 IBM Cloud Pak for Data / OpenShift 마이그레이션, CP4D API 변경, Kubernetes project 생성 흐름, Solr/MongoDB/Redis/Impala/Hive 운영을 담당했습니다.">
+        <span class="timeline-period">2019 - 2022</span>
+        <span class="timeline-logo"><img src="/assets/images/company/cj-olive.svg" alt="CJ OliveNetworks logo"></span>
+        <span class="timeline-body">
+          <span class="timeline-title">CJ OliveNetworks</span>
+          <span class="timeline-intro">CJ 그룹 ICT 전문기업</span>
+          <span class="timeline-work">CJ ENM 빅데이터 플랫폼을 OpenShift와 IBM Cloud Pak for Data 기반으로 이전하고 데이터 서비스를 운영했습니다.</span>
+        </span>
+        <span class="timeline-hint" aria-hidden="true">→</span>
       </a>
-      <a class="company-card" href="#detail-gbike" data-portfolio-modal data-modal-title="G.Bike" data-modal-meta="2018 - 2019 · Android / iOS / Backend" data-modal-body="CTO와 2인 개발 체제로 기존 블루투스 락 기반 자전거 서비스를 해외 스쿠터 서버 API 호출 기반 플랫폼으로 마이그레이션하고, 운전면허 검증과 스쿠터 수거·배치용 관리자 앱(지매니)을 처음 구축했습니다.">
-        <img src="/assets/images/company/gbike.svg" alt="G.Bike logo">
-        <span>2018 - 2019</span>
-        <strong>G.Bike</strong>
-        <p>
-          <span class="company-intro">전동 킥보드·모빌리티 서비스 기업</span>
-          <span class="company-work">CTO와 2인 체제로 블루투스 자전거 플랫폼을 해외 스쿠터 API 기반으로 전환하고, 운전면허 검증과 관리자 앱(지매니)을 처음 만들었습니다.</span>
-        </p>
+      <a class="timeline-item" href="#detail-gbike" data-portfolio-modal data-modal-title="G.Bike" data-modal-meta="2018 - 2019 / Android / iOS / Backend" data-modal-body="CTO와 2인 개발 체제로 기존 블루투스 락 기반 자전거 서비스를 해외 스쿠터 서버 API 호출 기반 플랫폼으로 마이그레이션하고, 운전면허 검증과 스쿠터 수거·배치용 관리자 앱(지매니)을 처음 구축했습니다.">
+        <span class="timeline-period">2018 - 2019</span>
+        <span class="timeline-logo"><img src="/assets/images/company/gbike.svg" alt="G.Bike logo"></span>
+        <span class="timeline-body">
+          <span class="timeline-title">G.Bike</span>
+          <span class="timeline-intro">전동 킥보드·모빌리티 서비스 기업</span>
+          <span class="timeline-work">CTO와 2인 체제로 블루투스 자전거 플랫폼을 해외 스쿠터 API 기반으로 전환하고, 운전면허 검증과 관리자 앱(지매니)을 처음 만들었습니다.</span>
+        </span>
+        <span class="timeline-hint" aria-hidden="true">→</span>
       </a>
-      <a class="company-card" href="#detail-teamnova" data-portfolio-modal data-modal-title="Teamnova" data-modal-meta="2017 - 2018 · Mobile App Lead" data-modal-body="Popiece Android 운영과 함께 iOS 버전을 처음부터 개발해 출시했고, 환율, 여행가계부, 위젯, 캘린더 UI와 팀 협업 체계 정비를 담당했습니다.">
-        <img src="/assets/images/company/teamnova.svg" alt="Teamnova logo">
-        <span>2017 - 2018</span>
-        <strong>Teamnova</strong>
-        <p>
-          <span class="company-intro">여행 편의 앱을 만들던 스타트업</span>
-          <span class="company-work">Popiece Android 운영과 iOS 버전 최초 개발·출시, 캘린더·위젯·환율 기능을 담당했습니다.</span>
-        </p>
+      <a class="timeline-item" href="#detail-teamnova" data-portfolio-modal data-modal-title="Teamnova" data-modal-meta="2017 - 2018 / Mobile App Lead" data-modal-body="Popiece Android 운영과 함께 iOS 버전을 처음부터 개발해 출시했고, 환율, 여행가계부, 위젯, 캘린더 UI와 팀 협업 체계 정비를 담당했습니다.">
+        <span class="timeline-period">2017 - 2018</span>
+        <span class="timeline-logo"><img src="/assets/images/company/teamnova.svg" alt="Teamnova logo"></span>
+        <span class="timeline-body">
+          <span class="timeline-title">Teamnova</span>
+          <span class="timeline-intro">여행 편의 앱을 만들던 스타트업</span>
+          <span class="timeline-work">Popiece Android 운영과 iOS 버전 최초 개발·출시, 캘린더·위젯·환율 기능을 담당했습니다.</span>
+        </span>
+        <span class="timeline-hint" aria-hidden="true">→</span>
       </a>
-      <a class="company-card" href="#detail-diotek" data-portfolio-modal data-modal-title="DioTek" data-modal-meta="2013 - 2015 · OCR / Image Processing" data-modal-body="OCR, 필기체/인쇄체 분류, 공책 라인 검출·제거, 컬러 보정, 디더링 알고리즘을 연구하고 구현했습니다.">
-        <img src="/assets/images/company/diotek.svg" alt="DioTek logo">
-        <span>2013 - 2015</span>
-        <strong>DioTek</strong>
-        <p>
-          <span class="company-intro">필기인식·전자사전·모바일 OCR 소프트웨어 기업</span>
-          <span class="company-work">OCR, 필기체/인쇄체 분류, 노트 라인 제거, 컬러 보정 알고리즘을 구현했습니다.</span>
-        </p>
+      <a class="timeline-item" href="#detail-diotek" data-portfolio-modal data-modal-title="DioTek" data-modal-meta="2013 - 2015 / OCR / Image Processing" data-modal-body="OCR, 필기체/인쇄체 분류, 공책 라인 검출·제거, 컬러 보정, 디더링 알고리즘을 연구하고 구현했습니다.">
+        <span class="timeline-period">2013 - 2015</span>
+        <span class="timeline-logo"><img src="/assets/images/company/diotek.svg" alt="DioTek logo"></span>
+        <span class="timeline-body">
+          <span class="timeline-title">DioTek</span>
+          <span class="timeline-intro">필기인식·전자사전·모바일 OCR 소프트웨어 기업</span>
+          <span class="timeline-work">OCR, 필기체/인쇄체 분류, 노트 라인 제거, 컬러 보정 알고리즘을 구현했습니다.</span>
+        </span>
+        <span class="timeline-hint" aria-hidden="true">→</span>
       </a>
-      <a class="company-card" href="#detail-digitalaria" data-portfolio-modal data-modal-title="Digital Aria" data-modal-meta="2011 - 2013 · 3D GUI / R&D PM" data-modal-body="렌더링 자동 테스트, 상황인지 기반 3D GUI, 얼굴/손가락 인식, KOCCA 국책과제 PM, 외주/협력기관 조율을 수행했습니다.">
-        <img src="/assets/images/company/digitalaria.svg" alt="Digital Aria logo">
-        <span>2011 - 2013</span>
-        <strong>Digital Aria</strong>
-        <p>
-          <span class="company-intro">임베디드 GUI 프레임워크 기업</span>
-          <span class="company-work">렌더링 자동 테스트, 3D GUI, 얼굴·손가락 인식, KOCCA 국책과제 PM을 수행했습니다.</span>
-        </p>
+      <a class="timeline-item" href="#detail-digitalaria" data-portfolio-modal data-modal-title="Digital Aria" data-modal-meta="2011 - 2013 / 3D GUI / R&amp;D PM" data-modal-body="렌더링 자동 테스트, 상황인지 기반 3D GUI, 얼굴/손가락 인식, KOCCA 국책과제 PM, 외주/협력기관 조율을 수행했습니다.">
+        <span class="timeline-period">2011 - 2013</span>
+        <span class="timeline-logo"><img src="/assets/images/company/digitalaria.svg" alt="Digital Aria logo"></span>
+        <span class="timeline-body">
+          <span class="timeline-title">Digital Aria</span>
+          <span class="timeline-intro">임베디드 GUI 프레임워크 기업</span>
+          <span class="timeline-work">렌더링 자동 테스트, 3D GUI, 얼굴·손가락 인식, KOCCA 국책과제 PM을 수행했습니다.</span>
+        </span>
+        <span class="timeline-hint" aria-hidden="true">→</span>
       </a>
     </div>
   </section>
@@ -125,85 +134,31 @@ const { Content } = await render(details);
       </div>
     </article>
     <div class="project-teasers">
-      <a href="#side-projects" data-portfolio-modal data-modal-title="AI Session Recovery" data-modal-meta="claude-resume · codex-resume · 2026" data-modal-body="Claude Code와 OpenAI Codex CLI의 과거 세션을 검색하고 이어가는 도구입니다. 긴 JSONL 기록을 직접 뒤지지 않고 요약, 미리보기, resume 흐름으로 작업 기억을 되살리는 데 초점을 맞췄습니다.">
+      <a href="#side-projects" data-portfolio-modal data-modal-title="AI Session Recovery" data-modal-meta="claude-resume / codex-resume / 2026" data-modal-body="Claude Code와 OpenAI Codex CLI의 과거 세션을 검색하고 이어가는 도구입니다. 긴 JSONL 기록을 직접 뒤지지 않고 요약, 미리보기, resume 흐름으로 작업 기억을 되살리는 데 초점을 맞췄습니다.">
         <img src="/assets/images/codex-resume/codex-resume-raw-redacted.png" alt="codex-resume TUI screenshot">
-        <strong>AI Session Recovery</strong>
-        <p>Claude/Codex 작업 히스토리를 검색하고 재개하는 도구화 경험.</p>
+        <span>
+          <strong>AI Session Recovery</strong>
+          <p>Claude/Codex 작업 히스토리를 검색하고 재개하는 도구화 경험.</p>
+        </span>
       </a>
-      <a href="#detail-hotdealppom" data-portfolio-modal data-modal-title="HotDealppom" data-modal-meta="2016 - 2017 · Android / PHP / Hadoop / KoNLPy" data-modal-body="11번가, 쿠팡, 뽐뿌 상품 데이터를 수집하고 사용자 관심사 기반 상품 추천을 실험한 Android/PHP/MariaDB 프로젝트입니다.">
+      <a href="#detail-hotdealppom" data-portfolio-modal data-modal-title="HotDealppom" data-modal-meta="2016 - 2017 / Android / PHP / Hadoop / KoNLPy" data-modal-body="11번가, 쿠팡, 뽐뿌 상품 데이터를 수집하고 사용자 관심사 기반 상품 추천을 실험한 Android/PHP/MariaDB 프로젝트입니다.">
         <img src="/assets/portfolio/image025.png" alt="HotDealppom app screenshot">
-        <strong>HotDealppom</strong>
-        <p>상품 수집, 단어 통계, 관심사 추천을 구현한 Android 사이드 프로젝트.</p>
+        <span>
+          <strong>HotDealppom</strong>
+          <p>상품 수집, 단어 통계, 관심사 추천을 구현한 Android 사이드 프로젝트.</p>
+        </span>
       </a>
-      <a href="#detail-bikenavi" data-portfolio-modal data-modal-title="BikeNavi" data-modal-meta="2016 · Android / Maps / Tmap / PHP" data-modal-body="자전거 내비게이션을 직접 기획하고 LAMP 서버, DB, Android 앱, Google Maps/Tmap/소셜 API 연동까지 구성한 프로젝트입니다.">
+      <a href="#detail-bikenavi" data-portfolio-modal data-modal-title="BikeNavi" data-modal-meta="2016 / Android / Maps / Tmap / PHP" data-modal-body="자전거 내비게이션을 직접 기획하고 LAMP 서버, DB, Android 앱, Google Maps/Tmap/소셜 API 연동까지 구성한 프로젝트입니다.">
         <img src="/assets/portfolio/image019.jpg" alt="BikeNavi app screenshot">
-        <strong>BikeNavi</strong>
-        <p>지도 API와 실제 라이딩 시연 영상을 포함한 Android 내비게이션 실험.</p>
+        <span>
+          <strong>BikeNavi</strong>
+          <p>지도 API와 실제 라이딩 시연 영상을 포함한 Android 내비게이션 실험.</p>
+        </span>
       </a>
     </div>
   </section>
 
-  <dialog class="portfolio-modal" id="portfolio-modal" aria-labelledby="portfolio-modal-title">
-    <form method="dialog" class="portfolio-modal-shell">
-      <button class="modal-close" value="close" aria-label="Close">×</button>
-      <p class="eyebrow" id="portfolio-modal-meta"></p>
-      <h2 id="portfolio-modal-title"></h2>
-      <p id="portfolio-modal-body"></p>
-      <div id="portfolio-modal-content" class="portfolio-modal-content"></div>
-    </form>
-  </dialog>
-
-  <script>
-    const modal = document.querySelector('#portfolio-modal');
-    const modalTitle = document.querySelector('#portfolio-modal-title');
-    const modalMeta = document.querySelector('#portfolio-modal-meta');
-    const modalBody = document.querySelector('#portfolio-modal-body');
-    const modalContent = document.querySelector('#portfolio-modal-content');
-
-    function cloneDetailContent(selector) {
-      const target = document.querySelector(selector);
-      if (!target || !modalContent) return;
-
-      modalContent.replaceChildren();
-
-      if (target.matches('section')) {
-        modalContent.append(...Array.from(target.children).map((child) => child.cloneNode(true)));
-        return;
-      }
-
-      const root = target.closest('.company-heading, h2, h3, li') || target;
-      const boundary = root.matches('.company-heading')
-        ? '.company-heading, h1'
-        : root.matches('h2')
-          ? 'h1, h2, .company-heading'
-          : root.matches('h3')
-            ? 'h2, h3, .company-heading'
-            : 'h1, h2, h3, .company-heading';
-      modalContent.append(root.cloneNode(true));
-
-      let next = root.nextElementSibling;
-      while (next && !next.matches(boundary)) {
-        modalContent.append(next.cloneNode(true));
-        next = next.nextElementSibling;
-      }
-    }
-
-    document.querySelectorAll('[data-portfolio-modal]').forEach((card) => {
-      card.addEventListener('click', (event) => {
-        if (!modal || typeof modal.showModal !== 'function') return;
-        event.preventDefault();
-        modalTitle.textContent = card.dataset.modalTitle || '';
-        modalMeta.textContent = card.dataset.modalMeta || '';
-        modalBody.textContent = card.dataset.modalBody || '';
-        cloneDetailContent(card.getAttribute('href') || '#selected-work');
-        modal.showModal();
-      });
-    });
-
-    modal?.addEventListener('click', (event) => {
-      if (event.target === modal) modal.close();
-    });
-  </script>
+  <PortfolioModal />
 
   <nav class="section-links" aria-label="Portfolio sections">
     <a href="#selected-work">Selected Work</a>
@@ -216,54 +171,210 @@ const { Content } = await render(details);
   <section id="selected-work" class="section-panel">
     <p class="eyebrow">Selected Work</p>
     <h2>반복되는 지원·개발 문제를 도구와 워크플로로 바꾼 작업들</h2>
-    <ul>
-      <li><strong>모바일 제품 개발 기반</strong> — G.Bike 2인 개발 체제와 Teamnova, 개인 프로젝트에서 Android/iOS 앱, REST API, DB 설계, 관리자 기능, 지도/위치 기반 기능을 직접 구현.</li>
-      <li><strong>컴퓨터공학 학사·석사 기반</strong> — 컴퓨터공학 전공과 석사 연구 경험을 바탕으로 컴퓨터 비전, 패턴 인식, 영상처리, 분산 시스템 문제를 기술적으로 해석.</li>
-      <li><strong>영상처리·OCR 연구개발</strong> — 단어 이미지 필기체/인쇄체 분류, 공책 라인 검출·제거, 컬러 보정, 렌더링 자동 테스트, 3D GUI 국책과제 PM 경험.</li>
-      <li><strong>데이터 플랫폼 엔지니어링</strong> — CJ ENM 빅데이터 플랫폼, OpenShift/Cloud Pak for Data 마이그레이션, Solr/MongoDB/Redis/Impala/Hive 운영 경험.</li>
-      <li><strong>MCP 기반 support-agent / Slack bot 워크플로</strong> — Slack, Outlook, wiki, ticket search, local tools를 연결해 고객 응답 초안, 공식 URL 검증, 유사 문서/티켓 검색, case aging triage, escalation readiness check를 자동화한 내부 워크플로 설계.</li>
-      <li><strong>AI 협업 품질 기준화</strong> — AI가 제안한 좁은 휴리스틱 검증을 사용자 피드백으로 재설계해, 모든 글·태그·포트폴리오 상세 콘텐츠가 공개 접근 경로를 갖는지 `validate:content`로 자동 검증하도록 전환.</li>
-      <li><strong>AI Session Recovery</strong> — claude-resume와 codex-resume를 한 묶음으로 설계해 Claude Code와 OpenAI Codex CLI의 과거 작업 기억을 검색, 요약, 미리보기, 재개 흐름으로 복구.</li>
-      <li><strong>linkedin-posting-mcp</strong> — 사용자 승인 기반 LinkedIn posting workflow를 위한 비공식 로컬 MCP 서버. 스크래핑/DM 자동화 없이 게시 워크플로만 좁게 다룸.</li>
-      <li><strong>CHBP Monitor (Kiro 기반 Case Handling Best Practice Monitoring)</strong> — 고객 케이스와 내부 서비스팀 escalation 티켓에서 핸들링 기준 이탈·진행상황 누락을 탐지해 매니저 요약과 엔지니어 개인 알림을 발송하는 사내 모니터링 플랫폼. 온콜 스크린샷 OCR, 매니저 체인 lookup, 영문 escalation 메일 생성을 하나의 흐름으로 묶었고, 한국에서 시작해 일본·대만·ANZ로 확장하며 Quality Culture Board Story Award(2026.11)를 받음.</li>
-    </ul>
+    <p class="section-lead">경력 전반에서 같은 방식으로 문제를 다뤘습니다. 현상을 관찰 가능한 단위로 나누고, 반복되는 판단은 문서와 도구로 고정합니다.</p>
+
+    <div class="section-body">
+      <div class="bento-grid">
+        <article class="bento-card flagship">
+          <span class="bento-tag">Flagship</span>
+          <h3>CHBP Monitor</h3>
+          <span class="bento-sub">Kiro 기반 Case Handling Best Practice Monitoring</span>
+          <p>고객 케이스와 내부 서비스팀 escalation 티켓에서 핸들링 기준 이탈·진행상황 누락을 탐지해 매니저 요약과 엔지니어 개인 알림을 발송하는 사내 모니터링 플랫폼입니다. 온콜 스크린샷 OCR, 매니저 체인 lookup, 영문 escalation 메일 생성을 하나의 흐름으로 묶었고, 한국에서 시작해 일본·대만·ANZ로 확장하며 Quality Culture Board Story Award(2026.11)를 받았습니다.</p>
+          <div class="bento-meta">
+            <span>2026</span>
+            <span>Kiro</span>
+            <span>On-call OCR</span>
+            <span>Manager digest</span>
+            <span>KR → JP / TW / ANZ</span>
+            <span>Award 2026.11</span>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-tag">Product</span>
+          <h3>모바일 제품 개발 기반</h3>
+          <p>G.Bike 2인 개발 체제와 Teamnova, 개인 프로젝트에서 Android/iOS 앱, REST API, DB 설계, 관리자 기능, 지도·위치 기반 기능을 직접 구현했습니다.</p>
+          <div class="bento-meta"><span>Android</span><span>iOS</span><span>REST API</span></div>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-tag">Foundation</span>
+          <h3>컴퓨터공학 학사·석사 기반</h3>
+          <p>컴퓨터공학 전공과 석사 연구 경험을 바탕으로 컴퓨터 비전, 패턴 인식, 영상처리, 분산 시스템 문제를 기술적으로 해석합니다.</p>
+          <div class="bento-meta"><span>Computer Vision</span><span>Pattern Recognition</span></div>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-tag">R&amp;D</span>
+          <h3>영상처리·OCR 연구개발</h3>
+          <p>단어 이미지 필기체/인쇄체 분류, 공책 라인 검출·제거, 컬러 보정, 렌더링 자동 테스트, 3D GUI 국책과제 PM 경험.</p>
+          <div class="bento-meta"><span>OCR</span><span>Image Processing</span><span>3D GUI</span></div>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-tag">Data</span>
+          <h3>데이터 플랫폼 엔지니어링</h3>
+          <p>CJ ENM 빅데이터 플랫폼, OpenShift/Cloud Pak for Data 마이그레이션, Solr·MongoDB·Redis·Impala·Hive 운영 경험.</p>
+          <div class="bento-meta"><span>OpenShift</span><span>CP4D</span><span>Solr</span><span>Hive</span></div>
+        </article>
+
+        <article class="bento-card span-2">
+          <span class="bento-tag">AI Workflow</span>
+          <h3>MCP 기반 support-agent / Slack bot 워크플로</h3>
+          <p>Slack, Outlook, wiki, ticket search, local tools를 연결해 고객 응답 초안, 공식 URL 검증, 유사 문서·티켓 검색, case aging triage, escalation readiness check를 자동화한 내부 워크플로를 설계했습니다.</p>
+          <div class="bento-meta"><span>MCP</span><span>Slack</span><span>Outlook</span><span>Ticket search</span></div>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-tag">Quality</span>
+          <h3>AI 협업 품질 기준화</h3>
+          <p>AI가 제안한 좁은 휴리스틱 검증을 사용자 피드백으로 재설계해, 모든 글·태그·포트폴리오 상세 콘텐츠가 공개 접근 경로를 갖는지 <code>validate:content</code>로 자동 검증하도록 전환했습니다.</p>
+          <div class="bento-meta"><span>Validators</span><span>CI</span></div>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-tag">Tooling</span>
+          <h3>AI Session Recovery</h3>
+          <p>claude-resume와 codex-resume를 한 묶음으로 설계해 Claude Code와 OpenAI Codex CLI의 과거 작업 기억을 검색, 요약, 미리보기, 재개 흐름으로 복구합니다.</p>
+          <div class="bento-meta"><span>Python</span><span>Textual</span><span>Node.js</span></div>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-tag">Tooling</span>
+          <h3>linkedin-posting-mcp</h3>
+          <p>사용자 승인 기반 LinkedIn posting workflow를 위한 비공식 로컬 MCP 서버입니다. 스크래핑·DM 자동화 없이 게시 워크플로만 좁게 다룹니다.</p>
+          <div class="bento-meta"><span>MCP</span><span>Approval flow</span></div>
+        </article>
+      </div>
+    </div>
   </section>
 
   <section id="aws-impact" class="section-panel">
     <p class="eyebrow">AWS / OpenSearch</p>
     <h2>AWS Analytics Support와 OpenSearch SME 활동</h2>
-    <h3>주요 인정/승급</h3>
-    <ul>
-      <li>2023.05 <strong>Amazon OpenSearch Service SME</strong> — 전 세계 escalation을 처리하는 사내 Tier-3 인증(accredited member).</li>
-      <li>2023.10 Cloud Support Engineer II 승급.</li>
-      <li>2024.12 <strong>AWSome All-Star</strong> — 대규모 OpenSearch production 클러스터 안정화 작업에 대한 사내 최상위 인정.</li>
-      <li>2025.02 <strong>APJ Area of the Year</strong> — APJ Support Engineering 리더십 인정.</li>
-      <li>2025.12 <strong>APJ Top ~100 Kiro / Q Developer CLI Power User</strong> — APJ Support Engineering 조직 내 AWS Developer Tools 팀 선정.</li>
-      <li>2026.02 <strong>AWS Certified Solutions Architect - Associate</strong> 취득.</li>
-      <li>2026.11 <strong>Quality Culture Board Story Award</strong> — CHBP Monitor 사례.</li>
-    </ul>
-    <h3>대표 Customer Win 사례</h3>
-    <ul>
-      <li><strong>AWS Countdown Premium(CDP) 리전 마이그레이션 (2026.11 종료)</strong> — 리전 이전 OpenSearch 담당. 복제 계획을 실제 도메인과 대조해 검증하고, 테스트 환경에서 전제조건을 재현하는 과정에서 공개 문서 오류를 발견했으며, 컷오버 1주 전 런북을 검토하고 프로덕션 컷오버를 모니터링해 서버 오류 0건으로 완료.</li>
-      <li>대규모 OpenSearch 클러스터의 master node 리소스 한계와 unassigned shard 문제를 서비스팀 escalation, 모니터링, red index 진단 자동화, node 최적화 권고로 안정화.</li>
-      <li>HBase에서 OpenSearch로 이전하는 production 오픈에서 shard 전략, CloudWatch 지표, replica 배치 원칙을 검토하며 안정 오픈 지원.</li>
-      <li>OpenSearch Ingestion Pipeline과 외부 SaaS 연동 실패 이슈에서 직접 테스트 환경과 오픈소스 코드 분석으로 실제 인증 root cause를 확인.</li>
-      <li>OpenSearch Console Packages tab blank 이슈에서 배포 실패를 독립 검증해 잘못된 case closure를 방지.</li>
-    </ul>
-    <h3>Process Improvement & Automation</h3>
-    <ul>
-      <li><strong>CHBP Monitor (Kiro 기반)</strong> — 케이스·escalation 티켓의 핸들링 기준 이탈과 진행상황 누락을 탐지해 매니저 요약과 엔지니어 개인 알림을 매일 발송. 온콜 스크린샷 OCR, 매니저 체인 lookup, 영문 escalation 메일 생성을 하나의 워크플로로 통합.</li>
-      <li><strong>OpenSearch ELB log 분석 도구 transition</strong> — 신규 통합 환경 사용법을 가이드화하고 한국·일본·대만 팀에 사전 전파.</li>
-      <li><strong>AWS Countdown Premium 한국팀 escalation runbook</strong> — 이벤트 전/당일/종료 단계별 역할과 escalation contact를 단일 reference로 정리.</li>
-      <li><strong>Analytics onboarding material</strong> — OpenSearch 내부 분석 도구, CloudWatch 지표 해석, ELB access log 분석법을 위키와 broadcast 형태로 정비.</li>
-    </ul>
-    <h3>Mentoring & Knowledge Sharing</h3>
-    <ul>
-      <li>OpenSearch L3 SME consultancy, peer review, 서비스팀 escalation 방향 제시.</li>
-      <li>OpenSearch SME 후보 멘토링, mock session, 시험 자료 큐레이션, 실제 케이스 기반 분석 가이드 제공.</li>
-      <li>Analytics 도메인 case 사례 공유 세션과 best-practice 사내 위키 운영.</li>
-      <li>장기 미해결 케이스 리뷰 프로그램 reviewer, PS / LP / Tech LOOP 인터뷰어 활동.</li>
-    </ul>
+    <p class="section-lead">전 세계 escalation을 처리하는 사내 Tier-3 인증을 시작으로, 운영 자동화와 지식 공유까지 같은 기준으로 이어 왔습니다.</p>
+
+    <div class="section-body">
+      <div class="subsection">
+        <h3 class="subsection-title">주요 인정 / 승급</h3>
+        <div class="award-list">
+          <div class="award-item">
+            <span class="award-date">2023.05</span>
+            <span class="award-body">
+              <span class="award-title">Amazon OpenSearch Service SME</span>
+              <span class="award-desc">전 세계 escalation을 처리하는 사내 Tier-3 인증(accredited member).</span>
+            </span>
+          </div>
+          <div class="award-item">
+            <span class="award-date">2023.10</span>
+            <span class="award-body">
+              <span class="award-title">Cloud Support Engineer II 승급</span>
+            </span>
+          </div>
+          <div class="award-item">
+            <span class="award-date">2024.12</span>
+            <span class="award-body">
+              <span class="award-title">AWSome All-Star</span>
+              <span class="award-desc">대규모 OpenSearch production 클러스터 안정화 작업에 대한 사내 최상위 인정.</span>
+            </span>
+          </div>
+          <div class="award-item">
+            <span class="award-date">2025.02</span>
+            <span class="award-body">
+              <span class="award-title">APJ Area of the Year</span>
+              <span class="award-desc">APJ Support Engineering 리더십 인정.</span>
+            </span>
+          </div>
+          <div class="award-item">
+            <span class="award-date">2025.12</span>
+            <span class="award-body">
+              <span class="award-title">APJ Top ~100 Kiro / Q Developer CLI Power User</span>
+              <span class="award-desc">APJ Support Engineering 조직 내 AWS Developer Tools 팀 선정.</span>
+            </span>
+          </div>
+          <div class="award-item">
+            <span class="award-date">2026.02</span>
+            <span class="award-body">
+              <span class="award-title">AWS Certified Solutions Architect - Associate</span>
+            </span>
+          </div>
+          <div class="award-item">
+            <span class="award-date">2026.11</span>
+            <span class="award-body">
+              <span class="award-title">Quality Culture Board Story Award</span>
+              <span class="award-desc">CHBP Monitor 사례.</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">대표 Customer Win 사례</h3>
+        <div class="case-grid">
+          <article class="case-card wide">
+            <h4>AWS Countdown Premium(CDP) 리전 마이그레이션</h4>
+            <p>리전 이전 OpenSearch 담당. 복제 계획을 실제 도메인과 대조해 검증하고, 테스트 환경에서 전제조건을 재현하는 과정에서 공개 문서 오류를 발견했습니다. 컷오버 1주 전 런북을 검토하고 프로덕션 컷오버를 모니터링해 서버 오류 0건으로 완료했습니다.</p>
+            <div class="case-meta"><span>2026.11 종료</span><span>서버 오류 0건</span><span>공개 문서 오류 발견</span><span>런북 사전 검토</span></div>
+          </article>
+          <article class="case-card">
+            <h4>대규모 OpenSearch 클러스터 안정화</h4>
+            <p>master node 리소스 한계와 unassigned shard 문제를 서비스팀 escalation, 모니터링, red index 진단 자동화, node 최적화 권고로 안정화했습니다.</p>
+            <div class="case-meta"><span>Escalation</span><span>Red index 진단</span><span>Node 최적화</span></div>
+          </article>
+          <article class="case-card">
+            <h4>HBase → OpenSearch production 오픈</h4>
+            <p>이전 오픈에서 shard 전략, CloudWatch 지표, replica 배치 원칙을 검토하며 안정 오픈을 지원했습니다.</p>
+            <div class="case-meta"><span>Shard 전략</span><span>CloudWatch</span><span>Replica 배치</span></div>
+          </article>
+          <article class="case-card">
+            <h4>OpenSearch Ingestion Pipeline 인증 이슈</h4>
+            <p>외부 SaaS 연동 실패 이슈에서 직접 테스트 환경과 오픈소스 코드를 분석해 실제 인증 root cause를 확인했습니다.</p>
+            <div class="case-meta"><span>Ingestion</span><span>Root cause</span></div>
+          </article>
+          <article class="case-card">
+            <h4>Console Packages tab blank 이슈</h4>
+            <p>배포 실패를 독립 검증해 잘못된 case closure를 방지했습니다.</p>
+            <div class="case-meta"><span>독립 검증</span><span>Case quality</span></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Process Improvement &amp; Automation</h3>
+        <div class="case-grid">
+          <article class="case-card">
+            <h4>CHBP Monitor (Kiro 기반)</h4>
+            <p>케이스·escalation 티켓의 핸들링 기준 이탈과 진행상황 누락을 탐지해 매니저 요약과 엔지니어 개인 알림을 매일 발송합니다. 온콜 스크린샷 OCR, 매니저 체인 lookup, 영문 escalation 메일 생성을 하나의 워크플로로 통합했습니다.</p>
+            <div class="case-meta"><span>Daily digest</span><span>OCR</span><span>Escalation mail</span></div>
+          </article>
+          <article class="case-card">
+            <h4>OpenSearch ELB log 분석 도구 transition</h4>
+            <p>신규 통합 환경 사용법을 가이드화하고 한국·일본·대만 팀에 사전 전파했습니다.</p>
+            <div class="case-meta"><span>Migration guide</span><span>APJ rollout</span></div>
+          </article>
+          <article class="case-card">
+            <h4>AWS Countdown Premium 한국팀 escalation runbook</h4>
+            <p>이벤트 전·당일·종료 단계별 역할과 escalation contact를 단일 reference로 정리했습니다.</p>
+            <div class="case-meta"><span>Runbook</span><span>Single source</span></div>
+          </article>
+          <article class="case-card">
+            <h4>Analytics onboarding material</h4>
+            <p>OpenSearch 내부 분석 도구, CloudWatch 지표 해석, ELB access log 분석법을 위키와 broadcast 형태로 정비했습니다.</p>
+            <div class="case-meta"><span>Wiki</span><span>Broadcast</span></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Mentoring &amp; Knowledge Sharing</h3>
+        <ul class="plain-list">
+          <li>OpenSearch L3 SME consultancy, peer review, 서비스팀 escalation 방향 제시.</li>
+          <li>OpenSearch SME 후보 멘토링, mock session, 시험 자료 큐레이션, 실제 케이스 기반 분석 가이드 제공.</li>
+          <li>Analytics 도메인 case 사례 공유 세션과 best-practice 사내 위키 운영.</li>
+          <li>장기 미해결 케이스 리뷰 프로그램 reviewer, PS / LP / Tech LOOP 인터뷰어 활동.</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section id="detailed-resume" class="section-panel" hidden aria-hidden="true">
@@ -306,7 +417,7 @@ const { Content } = await render(details);
       <li>단어 이미지의 11개 feature와 유전자 알고리즘을 활용해 필기체/인쇄체 분류 알고리즘을 구현.</li>
       <li>공책 라인 검출·제거, 컬러 보정, 디더링 등 OCR 전처리와 인식 품질 개선 작업을 수행.</li>
     </ul>
-    <h3 id="career-digitalaria">Digital Aria <small>2011.12~2013.04 · Research Engineer / R&D PM</small></h3>
+    <h3 id="career-digitalaria">Digital Aria <small>2011.12~2013.04 · Research Engineer / R&amp;D PM</small></h3>
     <ul>
       <li>임베디드 GUI 프레임워크와 3D UI 기술을 다루는 회사에서 렌더링 테스트 자동화 시스템을 구현.</li>
       <li>상황인지 기반 3D GUI, 얼굴/손가락 인식, Android 모듈 개발 등 연구개발 과제를 수행.</li>
@@ -318,48 +429,147 @@ const { Content } = await render(details);
   <section id="side-projects" class="section-panel">
     <p class="eyebrow">Side Projects</p>
     <h2>사이드 프로젝트 기술서</h2>
-    <h3>AI Session Recovery <small>claude-resume / codex-resume</small></h3>
-    <ul>
-      <li><strong>공통 문제</strong> — 긴 JSONL 세션 기록을 직접 뒤지지 않고, 어떤 작업을 했던 대화인지 빠르게 찾고 이어가도록 만든 작업 기억 복구 도구군.</li>
-      <li><strong>claude-resume</strong> — Claude Code 과거 세션을 LLM 요약으로 찾고, 두 패널 TUI에서 대화 내용을 확인한 뒤 이어가는 Python/Textual 기반 도구.</li>
-      <li><strong>codex-resume</strong> — OpenAI Codex CLI의 로컬 JSONL 세션을 검색하고 선택한 세션으로 resume하는 Windows 친화형 Node.js 도구.</li>
-      <li><strong>구현 포인트</strong> — timestamp 기준 정렬, 자기 호출 세션 필터, Windows CMD/PowerShell UTF-8 대응, 외부 의존성을 줄인 picker/doctor/list/index/resume 흐름.</li>
-    </ul>
-    <h3>linkedin-posting-mcp / AI Workflow</h3>
-    <ul>
-      <li>LinkedIn API 권한 제약을 고려해 자동 게시 대신 승인 기반 초안·체크리스트 흐름으로 설계.</li>
-      <li>AI agent handoff, session recovery, public/private repository boundary, adaptive layout decision을 AI Workflow 글감으로 정리.</li>
-      <li>포트폴리오 상세 누락 지적을 계기로 `li` 여부 같은 임시 휴리스틱을 버리고, 콘텐츠별 공개 도달성 매니페스트와 GitHub Actions 검증으로 운영 기준을 강화.</li>
-    </ul>
-    <h3>초기 Android 프로젝트</h3>
-    <ul>
-      <li id="project-hotdealppom"><strong>HotDealppom</strong> — 11번가/쿠팡/뽐뿌 상품 데이터를 수집하고 Hadoop, Flume, MapReduce, KoNLPy 기반 단어 통계와 관심사 추천을 실험한 Android/PHP/MariaDB 프로젝트.</li>
-      <li><strong>BikeNavi</strong> — 자전거 내비게이션을 직접 기획하고 LAMP 서버, DB, Android 앱, Google Maps/Tmap/소셜 API 연동까지 구성한 프로젝트.</li>
-      <li><strong>그룹주소록</strong> — Android 애니메이션과 주소록 UX를 학습하며 만든 초기 사이드 프로젝트.</li>
-    </ul>
+    <p class="section-lead">업무에서 반복되던 문제를 개인 도구로 먼저 만들어 보고, 검증된 흐름만 업무에 다시 가져옵니다.</p>
+
+    <div class="section-body">
+      <div class="project-grid">
+        <article class="project-card wide">
+          <div class="project-head">
+            <h3>AI Session Recovery</h3>
+            <span class="project-meta">claude-resume / codex-resume / 2026</span>
+          </div>
+          <p>긴 JSONL 세션 기록을 직접 뒤지지 않고, 어떤 작업을 했던 대화인지 빠르게 찾고 이어가도록 만든 작업 기억 복구 도구군입니다.</p>
+          <ul class="plain-list">
+            <li><strong>claude-resume</strong> Claude Code 과거 세션을 LLM 요약으로 찾고, 두 패널 TUI에서 대화 내용을 확인한 뒤 이어가는 Python/Textual 기반 도구.</li>
+            <li><strong>codex-resume</strong> OpenAI Codex CLI의 로컬 JSONL 세션을 검색하고 선택한 세션으로 resume하는 Windows 친화형 Node.js 도구.</li>
+            <li><strong>구현 포인트</strong> timestamp 기준 정렬, 자기 호출 세션 필터, Windows CMD/PowerShell UTF-8 대응, 외부 의존성을 줄인 picker/doctor/list/index/resume 흐름.</li>
+          </ul>
+        </article>
+
+        <article class="project-card">
+          <div class="project-head">
+            <h3>linkedin-posting-mcp / AI Workflow</h3>
+          </div>
+          <ul class="plain-list">
+            <li>LinkedIn API 권한 제약을 고려해 자동 게시 대신 승인 기반 초안·체크리스트 흐름으로 설계.</li>
+            <li>AI agent handoff, session recovery, public/private repository boundary, adaptive layout decision을 AI Workflow 글감으로 정리.</li>
+            <li>포트폴리오 상세 누락 지적을 계기로 <code>li</code> 여부 같은 임시 휴리스틱을 버리고, 콘텐츠별 공개 도달성 매니페스트와 GitHub Actions 검증으로 운영 기준을 강화.</li>
+          </ul>
+        </article>
+
+        <article class="project-card">
+          <div class="project-head">
+            <h3>초기 Android 프로젝트</h3>
+            <span class="project-meta">2016 - 2017</span>
+          </div>
+          <ul class="plain-list">
+            <li id="project-hotdealppom"><strong>HotDealppom</strong> 11번가/쿠팡/뽐뿌 상품 데이터를 수집하고 Hadoop, Flume, MapReduce, KoNLPy 기반 단어 통계와 관심사 추천을 실험한 Android/PHP/MariaDB 프로젝트.</li>
+            <li><strong>BikeNavi</strong> 자전거 내비게이션을 직접 기획하고 LAMP 서버, DB, Android 앱, Google Maps/Tmap/소셜 API 연동까지 구성한 프로젝트.</li>
+            <li><strong>그룹주소록</strong> Android 애니메이션과 주소록 UX를 학습하며 만든 초기 사이드 프로젝트.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
   </section>
 
   <section id="skills" class="section-panel">
     <p class="eyebrow">Skills</p>
     <h2>핵심 역량</h2>
-    <ul>
-      <li>AWS Analytics 서비스 운영 및 트러블슈팅: OpenSearch, Kinesis, QuickSight, CloudWatch.</li>
-      <li>대규모 분산 시스템·데이터 파이프라인 성능 최적화와 엔터프라이즈 마이그레이션.</li>
-      <li>Claude Code, Claude API, OpenAI Codex CLI를 이용한 AI 협업 워크플로 설계.</li>
-      <li>Android, iOS, Python, Kotlin, PHP, C++, MySQL/MariaDB, Hadoop, Solr, Elasticsearch/OpenSearch.</li>
-    </ul>
+    <p class="section-lead">클라우드 분석 서비스 운영, 데이터 파이프라인, 제품 개발, AI 협업 워크플로를 한 흐름으로 다룹니다.</p>
+
+    <div class="section-body">
+      <div class="skill-groups">
+        <article class="skill-group">
+          <h3>AWS Analytics</h3>
+          <p>서비스 운영 및 트러블슈팅, 쿼리 최적화, ingestion 설계.</p>
+          <div class="chip-row">
+            <span class="chip">OpenSearch</span>
+            <span class="chip">Kinesis</span>
+            <span class="chip">QuickSight</span>
+            <span class="chip">CloudWatch</span>
+          </div>
+        </article>
+        <article class="skill-group">
+          <h3>Data Platform</h3>
+          <p>대규모 분산 시스템·데이터 파이프라인 성능 최적화와 엔터프라이즈 마이그레이션.</p>
+          <div class="chip-row">
+            <span class="chip">Hadoop</span>
+            <span class="chip">Solr</span>
+            <span class="chip">Elasticsearch/OpenSearch</span>
+            <span class="chip">Redis</span>
+            <span class="chip">MongoDB</span>
+            <span class="chip">Impala</span>
+            <span class="chip">Hive</span>
+            <span class="chip">MySQL/MariaDB</span>
+          </div>
+        </article>
+        <article class="skill-group">
+          <h3>Engineering</h3>
+          <p>모바일 제품과 백엔드 구현 전반.</p>
+          <div class="chip-row">
+            <span class="chip">Android</span>
+            <span class="chip">iOS</span>
+            <span class="chip">Python</span>
+            <span class="chip">Kotlin</span>
+            <span class="chip">PHP</span>
+            <span class="chip">C++</span>
+          </div>
+        </article>
+        <article class="skill-group">
+          <h3>AI Workflow</h3>
+          <p>Claude Code, Claude API, OpenAI Codex CLI를 이용한 AI 협업 워크플로 설계.</p>
+          <div class="chip-row">
+            <span class="chip">Claude Code</span>
+            <span class="chip">Claude API</span>
+            <span class="chip">OpenAI Codex CLI</span>
+            <span class="chip">MCP</span>
+          </div>
+        </article>
+      </div>
+    </div>
   </section>
 
   <section id="education" class="section-panel">
     <p class="eyebrow">Education / Research</p>
     <h2>학력·자격·연구</h2>
-    <ul>
-      <li><strong>한양대학교 대학원 컴퓨터공학과 석사</strong> (2010.03~2012.02, 4.14/4.50)</li>
-      <li><strong>한국산업기술대학교 컴퓨터공학과 학사</strong> (2006.03~2010.02, 4.24/4.5)</li>
-      <li>동북고등학교 (2002.03~2005.02)</li>
-      <li>AWS Certified Solutions Architect - Associate, Amazon OpenSearch Service SME(사내 Tier-3 인증).</li>
-      <li>컴퓨터 비전, 패턴 인식, 영상처리, 스테레오 영상 특징점 정합 관련 연구 경험.</li>
-    </ul>
+
+    <div class="section-body">
+      <div class="edu-grid">
+        <article class="edu-card">
+          <span class="edu-degree">M.S.</span>
+          <strong>한양대학교 대학원 컴퓨터공학과 석사</strong>
+          <span class="edu-school">Hanyang University</span>
+          <div class="edu-meta"><span>2010.03 - 2012.02</span><span>4.14 / 4.50</span></div>
+        </article>
+        <article class="edu-card">
+          <span class="edu-degree">B.S.</span>
+          <strong>한국산업기술대학교 컴퓨터공학과 학사</strong>
+          <span class="edu-school">Korea Polytechnic University</span>
+          <div class="edu-meta"><span>2006.03 - 2010.02</span><span>4.24 / 4.5</span></div>
+        </article>
+        <article class="edu-card">
+          <span class="edu-degree">High School</span>
+          <strong>동북고등학교</strong>
+          <span class="edu-school">Dongbuk High School</span>
+          <div class="edu-meta"><span>2002.03 - 2005.02</span></div>
+        </article>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">자격</h3>
+        <div class="chip-row">
+          <span class="chip mono">AWS Certified Solutions Architect - Associate</span>
+          <span class="chip mono">Amazon OpenSearch Service SME · 내부 Tier-3</span>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">연구</h3>
+        <ul class="plain-list">
+          <li>컴퓨터 비전, 패턴 인식, 영상처리, 스테레오 영상 특징점 정합 관련 연구 경험.</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <details id="full-records" class="resume-details portfolio-archive" hidden aria-hidden="true">

@@ -30,11 +30,12 @@ const copy = tagCopy[tag] ?? {
   title: label,
   description: 'A focused collection of engineering notes grouped by topic.',
 };
-const formatDate = (date: Date) => new Intl.DateTimeFormat('en-US', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-}).format(date);
+const formatDate = (date: Date) => {
+  const year = date.getFullYear();
+  const month = `${date.getMonth() + 1}`.padStart(2, '0');
+  const day = `${date.getDate()}`.padStart(2, '0');
+  return `${year}.${month}.${day}`;
+};
 ---
 
 <BaseLayout title={`${label} | Yongtak Kim`}>
@@ -51,9 +52,12 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('en-US', {
     {filteredPosts.map((post) => (
       <article class="post-list-item">
         <a href={`/en/${post.id.replace(/\.(md|mdx)$/, '').toLowerCase()}/`}>
-          <span>{formatDate(post.data.pubDate)}</span>
-          <strong>{enPosts[post.id.toLowerCase()]?.title ?? post.data.title}</strong>
-          {(enPosts[post.id.toLowerCase()]?.description || post.data.description) && <p>{enPosts[post.id.toLowerCase()]?.description ?? post.data.description}</p>}
+          <span class="post-date">{formatDate(post.data.pubDate)}</span>
+          <div>
+            <strong>{enPosts[post.id.toLowerCase()]?.title ?? post.data.title}</strong>
+            {(enPosts[post.id.toLowerCase()]?.description || post.data.description) && <p>{enPosts[post.id.toLowerCase()]?.description ?? post.data.description}</p>}
+            <span class="tag-row"><span class="tag-chip">{label}</span></span>
+          </div>
         </a>
       </article>
     ))}
