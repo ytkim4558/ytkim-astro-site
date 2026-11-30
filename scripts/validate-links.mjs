@@ -1,9 +1,14 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, normalize, relative, resolve } from 'node:path';
+import { dynamicTargets, hasWorkerBundle } from './lib/content-index.mjs';
 
-const root = new URL('../dist/', import.meta.url).pathname.replace(/^\/([A-Za-z]:\/)/, '$1');
+const repoRoot = new URL('../', import.meta.url).pathname.replace(/^\/([A-Za-z]:\/)/, '$1');
+const root = join(repoRoot, 'dist');
 const htmlFiles = [];
 const failures = [];
+const onDemand = dynamicTargets(repoRoot);
+const workerBundle = hasWorkerBundle(repoRoot);
+let onDemandLinks = 0;
 
 function walk(dir) {
   for (const entry of readdirSync(dir)) {
@@ -84,6 +89,13 @@ for (const file of htmlFiles) {
     }
 
     if (!existsSync(target)) {
+      // /[slug]/ , /posts/[slug]/ and /tag/[tag]/ are rendered on demand from
+      // markdown + Notion. They have no file in dist, so check them against the
+      // known post and tag set instead, and require the worker bundle to exist.
+      if (onDemand.has(pathPart) && workerBundle) {
+        onDemandLinks += 1;
+        continue;
+      }
       recordFailure(file, rawUrl, 'missing file');
       continue;
     }
@@ -98,4 +110,10 @@ if (failures.length > 0) {
   throw new Error(`Broken internal links found:\n${failures.join('\n')}`);
 }
 
-console.log(`Internal link validation passed for ${htmlFiles.length} HTML files.`);
+if (onDemandLinks > 0 && !workerBundle) {
+  throw new Error('On-demand routes are linked but dist/_worker.js is missing. Run npm run build.');
+}
+
+console.log(
+  `Internal link validation passed for ${htmlFiles.length} HTML files (${onDemandLinks} on-demand route links checked against the post/tag index).`,
+);

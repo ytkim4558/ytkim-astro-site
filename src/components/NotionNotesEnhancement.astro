@@ -1,0 +1,148 @@
+---
+/**
+ * Progressive enhancement for pages that are still prerendered (home, tag list).
+ * It asks /api/notes for Notion-published notes and adds the ones the static
+ * build did not know about. Without NOTION_TOKEN / NOTION_DATABASE_ID the
+ * endpoint answers { items: [] } and this component changes nothing.
+ */
+interface Props {
+  target: 'home' | 'tags';
+}
+
+const { target } = Astro.props;
+---
+
+<script>
+  const formatDate = (iso: string) => {
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return '';
+    const month = `${date.getMonth() + 1}`.padStart(2, '0');
+    const day = `${date.getDate()}`.padStart(2, '0');
+    return `${date.getFullYear()}.${month}.${day}`;
+  };
+
+  const dateKey = (value: string) => value.replace(/\D/g, '');
+
+  const insertByDate = (list: HTMLElement, article: HTMLElement, key: string) => {
+    const items = [...list.children] as HTMLElement[];
+    const index = items.findIndex((item) => {
+      const existing = item.querySelector('.post-date')?.textContent ?? '';
+      const existingKey = dateKey(existing);
+      return existingKey !== '' && existingKey < key;
+    });
+    if (index === -1) list.append(article);
+    else list.insertBefore(article, items[index]);
+  };
+
+  const appendNotesToList = (items: any[]) => {
+    const list = document.querySelector('main.post-list[aria-label="Engineering notes"]');
+    if (!(list instanceof HTMLElement)) return;
+
+    const known = new Set(
+      [...list.querySelectorAll('a[href]')].map((anchor) => anchor.getAttribute('href') ?? ''),
+    );
+
+    for (const item of items) {
+      if (!item?.url || known.has(item.url)) continue;
+
+      const article = document.createElement('article');
+      article.className = 'post-list-item';
+      article.dataset.notion = 'true';
+
+      const link = document.createElement('a');
+      link.href = item.url;
+
+      const date = document.createElement('span');
+      date.className = 'post-date';
+      date.textContent = formatDate(item.pubDate);
+
+      const body = document.createElement('div');
+      const title = document.createElement('strong');
+      title.textContent = item.title;
+      body.append(title);
+
+      if (item.description) {
+        const description = document.createElement('p');
+        description.textContent = item.description;
+        body.append(description);
+      }
+
+      if (Array.isArray(item.tags) && item.tags.length > 0) {
+        const row = document.createElement('span');
+        row.className = 'tag-row';
+        for (const tag of item.tags) {
+          const chip = document.createElement('span');
+          chip.className = 'tag-chip';
+          chip.textContent = tag;
+          row.append(chip);
+        }
+        body.append(row);
+      }
+
+      link.append(date, body);
+      article.append(link);
+      insertByDate(list, article, dateKey(date.textContent ?? ''));
+      known.add(item.url);
+    }
+  };
+
+  const appendTagsToGrid = (items: any[]) => {
+    const grid = document.querySelector('section.card-grid');
+    if (!(grid instanceof HTMLElement)) return;
+
+    const counts = new Map<string, { slug: string; label: string; count: number }>();
+    for (const item of items) {
+      for (const tag of item.tags ?? []) {
+        const slug = String(tag).trim().toLowerCase().replace(/\s+/g, '-');
+        if (!slug) continue;
+        const current = counts.get(slug);
+        counts.set(slug, { slug, label: current?.label ?? tag, count: (current?.count ?? 0) + 1 });
+      }
+    }
+
+    const known = new Set(
+      [...grid.querySelectorAll('a[href^="/tag/"]')].map((anchor) =>
+        (anchor.getAttribute('href') ?? '').replace(/^\/tag\/|\/$/g, ''),
+      ),
+    );
+
+    for (const tag of counts.values()) {
+      if (known.has(tag.slug)) continue;
+
+      const card = document.createElement('a');
+      card.className = 'feature-card';
+      card.href = `/tag/${tag.slug}/`;
+      card.dataset.notion = 'true';
+
+      const count = document.createElement('span');
+      count.textContent = `${tag.count} posts`;
+
+      const name = document.createElement('strong');
+      name.textContent = `#${tag.slug}`;
+
+      const description = document.createElement('p');
+      description.textContent = `${tag.label} 관련 글 모음`;
+
+      card.append(count, name, description);
+      grid.append(card);
+    }
+  };
+
+  const target = document.querySelector('[data-notion-enhancement]')?.getAttribute('data-notion-enhancement') ?? 'home';
+
+  (async () => {
+    try {
+      const response = await fetch('/api/notes', { headers: { accept: 'application/json' } });
+      if (!response.ok) return;
+      const payload = await response.json();
+      const items = Array.isArray(payload?.items) ? payload.items : [];
+      if (items.length === 0) return;
+      if (target === 'tags') appendTagsToGrid(items);
+      else appendNotesToList(items);
+    } catch {
+      // Offline or no endpoint: the prerendered page is already complete.
+    }
+  })();
+</script>
+
+<div hidden data-notion-enhancement={target}></div>

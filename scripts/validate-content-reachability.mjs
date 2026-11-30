@@ -1,9 +1,13 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { dynamicTargets, hasWorkerBundle } from './lib/content-index.mjs';
 
 const repoRoot = new URL('../', import.meta.url).pathname.replace(/^\/([A-Za-z]:\/)/, '$1');
 const distRoot = join(repoRoot, 'dist');
 const failures = [];
+const onDemand = dynamicTargets(repoRoot);
+const workerBundle = hasWorkerBundle(repoRoot);
+let onDemandRoutes = 0;
 
 function attrsToMap(attrs) {
   const map = {};
@@ -92,9 +96,14 @@ function validatePosts() {
     const routes = [`/${slug}/`, `/posts/${slug}/`, `/en/${slug}/`, `/ja/${slug}/`];
 
     for (const route of routes) {
-      if (!existsSync(distHtml(route))) {
-        failures.push(`post ${slug}: missing built route ${route}`);
+      if (existsSync(distHtml(route))) continue;
+      // The Korean post routes are rendered on demand; the worker answers them
+      // from the markdown collection, so a prebuilt file is not expected.
+      if (onDemand.has(route) && workerBundle) {
+        onDemandRoutes += 1;
+        continue;
       }
+      failures.push(`post ${slug}: missing built route ${route}`);
     }
 
     if (!listingFiles.includes(`href="/${slug}/"`)) {
@@ -187,4 +196,6 @@ if (failures.length > 0) {
   throw new Error(`Content reachability validation failed:\n${failures.join('\n')}`);
 }
 
-console.log('Content reachability validation passed for posts and localized portfolio content.');
+console.log(
+  `Content reachability validation passed for posts and localized portfolio content (${onDemandRoutes} on-demand routes verified against the worker bundle).`,
+);
