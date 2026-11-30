@@ -101,7 +101,7 @@ Workers AI 바인딩을 추가하면 **먼저 `/api/profile-chat`(Workers AI)로
 
 바인딩이 없으면 `/api/profile-chat`는 503을 돌려주고, 화면은 로컬 인덱스로 답합니다(동작 변화 없음).
 
-기존 Gemini 키를 쓰던 방식도 남아 있습니다: `AI` 바인딩이 없고 `GEMINI_PROFILE_API_KEY`가 있으면 Gemini로 답합니다.
+과거 Gemini 폴백은 키와 함께 제거했습니다. 이제 `AI` 바인딩이 없으면 503을 반환하고 프로필 섬이 로컬 인덱스로 답합니다.
 
 ## 6. 로컬에서 확인하기
 
