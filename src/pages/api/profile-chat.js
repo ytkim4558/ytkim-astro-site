@@ -11,7 +11,9 @@ export const prerender = false;
 import { env } from 'cloudflare:workers';
 import { PROFILE_INDEX } from '../../lib/profile-index.js';
 
-const DEFAULT_AI_MODEL = '@cf/meta/llama-3.1-8b-instruct';
+// llama-3.1-8b-instruct was retired from the Workers AI catalog on 2026-05-30;
+// gemma-4-26b-a4b-it is an active text-generation model with the messages API.
+const DEFAULT_AI_MODEL = '@cf/google/gemma-4-26b-a4b-it';
 const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
 const MAX_INPUT_CHARS = 420;
 const MAX_HISTORY_TURNS = 4;
@@ -118,24 +120,29 @@ export async function POST({ request }) {
     return json(503, { error: 'no profile chat provider is configured', fallback: 'local-index' });
   }
 
-  try {
-    if (ai) {
-      const model = env?.PROFILE_CHAT_MODEL || DEFAULT_AI_MODEL;
+  // Each provider gets its own try: a retired model id or an outage on one
+  // provider must not stop the next one from answering.
+  if (ai) {
+    const model = env?.PROFILE_CHAT_MODEL || DEFAULT_AI_MODEL;
+    try {
       const answer = await answerWithWorkersAi(ai, model, question, history);
       if (answer) return json(200, { answer, source: 'workers-ai', model });
+    } catch (error) {
+      console.warn('[profile-chat] workers ai call failed', error);
     }
+  }
 
-    if (geminiKey) {
-      const model = env?.PROFILE_CHAT_MODEL || DEFAULT_GEMINI_MODEL;
+  if (geminiKey) {
+    const model = env?.GEMINI_PROFILE_MODEL || DEFAULT_GEMINI_MODEL;
+    try {
       const answer = await answerWithGemini(geminiKey, model, question, history);
       if (answer) return json(200, { answer, source: 'gemini-generate-content', model });
+    } catch (error) {
+      console.warn('[profile-chat] gemini call failed', error);
     }
-
-    return json(502, { error: 'empty model response', fallback: 'local-index' });
-  } catch (error) {
-    console.warn('[profile-chat] model call failed', error);
-    return json(502, { error: 'model call failed', fallback: 'local-index' });
   }
+
+  return json(502, { error: 'no model answered', fallback: 'local-index' });
 }
 
 export function ALL() {
