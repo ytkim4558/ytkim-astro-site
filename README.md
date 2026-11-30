@@ -55,9 +55,6 @@ Environment variables / secrets (Pages → Settings → Variables and Secrets):
   markdown-only and behaves exactly as before.
 - `NOTION_CACHE_TTL_SECONDS`, `NOTION_PUBLISHED_STATUSES`, `NOTION_PROPERTY_*`: optional overrides.
 - `PROFILE_CHAT_MODEL`: optional Workers AI model name (default `@cf/google/gemma-4-26b-a4b-it`).
-- `GEMINI_PROFILE_API_KEY` (secret): optional fallback when the `AI` binding is absent. Use a dedicated
-  Google AI Studio key for this site; do not reuse a general `GEMINI_API_KEY`. Its model can be changed
-  with `GEMINI_PROFILE_MODEL`.
 
 Bindings:
 
