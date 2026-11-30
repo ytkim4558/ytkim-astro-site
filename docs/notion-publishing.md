@@ -96,7 +96,8 @@ Cloudflare Dashboard → **Workers & Pages → ytkim4558 → Settings → Variab
 Workers AI 바인딩을 추가하면 **먼저 `/api/profile-chat`(Workers AI)로 물어보고**, 실패하면 지금처럼 로컬 인덱스로 답합니다.
 
 1. Cloudflare Dashboard → **Workers & Pages → ytkim4558 → Settings → Functions → Workers AI binding**(Bindings → Add → Workers AI) → 변수 이름 `AI` → 저장.
-2. 모델은 기본 `@cf/meta/llama-3.1-8b-instruct`. 바꾸려면 `PROFILE_CHAT_MODEL` 환경변수(예: `@cf/meta/llama-3.3-70b-instruct-fp8-fast`).
+2. 모델은 기본 `@cf/google/gemma-4-26b-a4b-it`. 바꾸려면 `PROFILE_CHAT_MODEL` 환경변수(예: `@cf/meta/llama-3.3-70b-instruct-fp8-fast`).
+   이전 기본값 `@cf/meta/llama-3.1-8b-instruct`는 2026-05-30 카탈로그에서 폐기되어 502가 나므로 쓰지 마세요.
 
 바인딩이 없으면 `/api/profile-chat`는 503을 돌려주고, 화면은 로컬 인덱스로 답합니다(동작 변화 없음).
 
