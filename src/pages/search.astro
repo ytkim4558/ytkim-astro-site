@@ -32,9 +32,11 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft))
       results.innerHTML = items.map((post) => `
         <article class="post-list-item">
           <a href="${post.url}">
-            <span>${post.tags.join(' · ')}</span>
-            <strong>${post.title}</strong>
-            <p>${post.description}</p>
+            <div>
+              <strong>${post.title}</strong>
+              ${post.description ? `<p>${post.description}</p>` : ''}
+              <span class="tag-row">${post.tags.map((tag) => `<span class="tag-chip">${tag}</span>`).join('')}</span>
+            </div>
           </a>
         </article>
       `).join('');

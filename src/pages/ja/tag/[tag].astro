@@ -30,11 +30,12 @@ const copy = tagCopy[tag] ?? {
   title: label,
   description: 'テーマごとに関連するエンジニアリングノートを整理しています。',
 };
-const formatDate = (date: Date) => new Intl.DateTimeFormat('ja-JP', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-}).format(date);
+const formatDate = (date: Date) => {
+  const year = date.getFullYear();
+  const month = `${date.getMonth() + 1}`.padStart(2, '0');
+  const day = `${date.getDate()}`.padStart(2, '0');
+  return `${year}.${month}.${day}`;
+};
 
 ---
 
@@ -54,9 +55,12 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('ja-JP', {
       return (
         <article class="post-list-item localized-list-item">
           <a href={`/ja/${post.id.replace(/\.(md|mdx)$/, '').toLowerCase()}/`}>
-            <span>{formatDate(post.data.pubDate)}</span>
-            <strong>{translated?.title ?? post.data.title}</strong>
-            {(translated?.description || post.data.description) && <p>{translated?.description ?? post.data.description}</p>}
+            <span class="post-date">{formatDate(post.data.pubDate)}</span>
+            <div>
+              <strong>{translated?.title ?? post.data.title}</strong>
+              {(translated?.description || post.data.description) && <p>{translated?.description ?? post.data.description}</p>}
+              <span class="tag-row"><span class="tag-chip">{label}</span></span>
+            </div>
           </a>
         </article>
       );

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PortfolioModal from '../../components/PortfolioModal.astro';
 ---
 
 <BaseLayout title="Portfolio | Yongtak Kim">
@@ -8,7 +9,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <p class="eyebrow">Yongtak Kim</p>
       <h1>Product, data, and cloud support engineer</h1>
       <p class="hero-description">
-        This portfolio collects the evidence behind a career that started with Android/iOS and backend implementation, expanded through OCR and image-processing R&D, enterprise data platforms, and Amazon OpenSearch support.
+        This portfolio collects the evidence behind a career that started with Android/iOS and backend implementation, expanded through OCR and image-processing R&amp;D, enterprise data platforms, and Amazon OpenSearch support.
       </p>
       <div class="hero-credentials" aria-label="Education highlights">
         <span>M.S. in Computer Science</span>
@@ -18,89 +19,97 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </div>
   </section>
 
-  <section class="card-grid">
-    <article class="feature-card">
-      <span>10+ yrs</span>
-      <strong>Software / Data Platform</strong>
-      <p>Hands-on experience across apps, servers, databases, search, analytics platforms, and production operations.</p>
-    </article>
-    <article class="feature-card">
-      <span>4+ yrs</span>
-      <strong>AWS Analytics Support</strong>
-      <p>Customer troubleshooting and escalation work for OpenSearch, Kinesis, QuickSight, and related analytics workloads.</p>
-    </article>
-    <article class="feature-card">
-      <span>2026</span>
-      <strong>AI Workflow Tooling</strong>
-      <p>Experiments with agent handoff, session recovery, document validation, and support-case workflow automation.</p>
-    </article>
-    <article class="feature-card">
-      <span>CS M.S.</span>
-      <strong>Computer Science Graduate Background</strong>
-      <p>B.S. and M.S. in Computer Science with research experience in computer vision, pattern recognition, and image processing.</p>
-    </article>
+  <section class="stat-strip" aria-label="Career at a glance">
+    <div class="stat-grid">
+      <article class="stat-card">
+        <span class="stat-label">Experience</span>
+        <p class="stat-value">10+<small>yrs</small></p>
+        <p class="stat-note">Hands-on work across apps, servers, databases, search, analytics platforms, and operations.</p>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">AWS Analytics</span>
+        <p class="stat-value">4+<small>yrs</small></p>
+        <p class="stat-note">Customer troubleshooting and escalation for OpenSearch, Kinesis, and QuickSight.</p>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">AI Workflow</span>
+        <p class="stat-value">2026</p>
+        <p class="stat-note">Agent handoff, session recovery, document validation, and support-case automation.</p>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Education</span>
+        <p class="stat-value">CS<small>M.S.</small></p>
+        <p class="stat-note">B.S. and M.S. in Computer Science with computer vision and image-processing research.</p>
+      </article>
+    </div>
   </section>
 
-  <section class="career-showcase" aria-label="Career timeline">
+  <section id="career" class="career-showcase" aria-label="Career timeline">
     <div class="showcase-heading">
       <p class="eyebrow">Career Timeline</p>
       <h2>From product teams to data platforms and cloud operations</h2>
-      <p>The logos make the career path scannable first; the detailed sections below provide the evidence behind each role.</p>
+      <p>The timeline makes the career path scannable first; open any card to read the detailed record behind that role.</p>
     </div>
-    <div class="company-rail">
-      <a class="company-card featured" href="#detail-aws" data-portfolio-modal data-modal-title="Amazon Web Services" data-modal-meta="2022 - Present · OpenSearch SME / Analytics Support" data-modal-body="A global cloud-services company. As an OpenSearch L3 SME I stabilize production clusters and coordinate service-team escalations, and I built the Kiro-based CHBP Monitor, led the CDP region migration as the OpenSearch engineer, and automate AI-assisted support workflows.">
-        <img src="/assets/images/company/aws.svg" alt="AWS logo">
-        <span>2022 - Present</span>
-        <strong>Amazon Web Services</strong>
-        <p>
-          <span class="company-intro">Global cloud-services company</span>
-          <span class="company-work">I handle OpenSearch production-cluster stabilization and escalation as an L3 SME, and led the CHBP Monitor and CDP region migration work.</span>
-        </p>
+    <div class="timeline">
+      <a class="timeline-item featured" href="#detail-aws" data-portfolio-modal data-modal-title="Amazon Web Services" data-modal-meta="2022 - Present / OpenSearch SME / Analytics Support" data-modal-body="A global cloud-services company. As an OpenSearch L3 SME I stabilize production clusters and coordinate service-team escalations, and I built the Kiro-based CHBP Monitor, led the CDP region migration as the OpenSearch engineer, and automate AI-assisted support workflows.">
+        <span class="timeline-period">2022 - Present<em class="badge-now">Current</em></span>
+        <span class="timeline-logo"><img src="/assets/images/company/aws.svg" alt="AWS logo"></span>
+        <span class="timeline-body">
+          <span class="timeline-title">Amazon Web Services</span>
+          <span class="timeline-intro">Global cloud-services company</span>
+          <span class="timeline-work">I handle OpenSearch production-cluster stabilization and escalation as an L3 SME, and led the CHBP Monitor and CDP region migration work.</span>
+        </span>
+        <span class="timeline-hint" aria-hidden="true">→</span>
       </a>
-      <a class="company-card" href="#detail-cj" data-portfolio-modal data-modal-title="CJ OliveNetworks" data-modal-meta="2019 - 2022 · Data Platform Senior Engineer" data-modal-body="CJ Group's ICT company. I worked on CJ ENM data-platform migration to OpenShift and IBM Cloud Pak for Data, CP4D API changes, Kubernetes project flows, and analytics platform operations.">
-        <img src="/assets/images/company/cj-olive.svg" alt="CJ OliveNetworks logo">
-        <span>2019 - 2022</span>
-        <strong>CJ OliveNetworks</strong>
-        <p>
-          <span class="company-intro">CJ Group ICT company</span>
-          <span class="company-work">I migrated and operated CJ ENM's big-data platform with OpenShift, IBM Cloud Pak for Data, Solr, MongoDB, Redis, Impala, and Hive.</span>
-        </p>
+      <a class="timeline-item" href="#detail-cj" data-portfolio-modal data-modal-title="CJ OliveNetworks" data-modal-meta="2019 - 2022 / Data Platform Senior Engineer" data-modal-body="CJ Group's ICT company. I worked on CJ ENM data-platform migration to OpenShift and IBM Cloud Pak for Data, CP4D API changes, Kubernetes project flows, and analytics platform operations.">
+        <span class="timeline-period">2019 - 2022</span>
+        <span class="timeline-logo"><img src="/assets/images/company/cj-olive.svg" alt="CJ OliveNetworks logo"></span>
+        <span class="timeline-body">
+          <span class="timeline-title">CJ OliveNetworks</span>
+          <span class="timeline-intro">CJ Group ICT company</span>
+          <span class="timeline-work">I migrated and operated CJ ENM's big-data platform with OpenShift, IBM Cloud Pak for Data, Solr, MongoDB, Redis, Impala, and Hive.</span>
+        </span>
+        <span class="timeline-hint" aria-hidden="true">→</span>
       </a>
-      <a class="company-card" href="#detail-gbike" data-portfolio-modal data-modal-title="G.Bike" data-modal-meta="2018 - 2019 · Android / iOS / Backend" data-modal-body="A Korean mobility-service company. In a two-person engineering team with the CTO I migrated a Bluetooth-lock bicycle service to a scooter platform driven by overseas scooter server APIs, added driver-license verification, and first built the admin app (Gmany) used to collect and place scooters.">
-        <img src="/assets/images/company/gbike.svg" alt="G.Bike logo">
-        <span>2018 - 2019</span>
-        <strong>G.Bike</strong>
-        <p>
-          <span class="company-intro">Mobility service company</span>
-          <span class="company-work">In a two-person team with the CTO I moved a Bluetooth bicycle platform onto overseas scooter APIs, added license verification, and first built the Gmany admin app.</span>
-        </p>
+      <a class="timeline-item" href="#detail-gbike" data-portfolio-modal data-modal-title="G.Bike" data-modal-meta="2018 - 2019 / Android / iOS / Backend" data-modal-body="A Korean mobility-service company. In a two-person engineering team with the CTO I migrated a Bluetooth-lock bicycle service to a scooter platform driven by overseas scooter server APIs, added driver-license verification, and first built the admin app (Gmany) used to collect and place scooters.">
+        <span class="timeline-period">2018 - 2019</span>
+        <span class="timeline-logo"><img src="/assets/images/company/gbike.svg" alt="G.Bike logo"></span>
+        <span class="timeline-body">
+          <span class="timeline-title">G.Bike</span>
+          <span class="timeline-intro">Mobility service company</span>
+          <span class="timeline-work">In a two-person team with the CTO I moved a Bluetooth bicycle platform onto overseas scooter APIs, added license verification, and first built the Gmany admin app.</span>
+        </span>
+        <span class="timeline-hint" aria-hidden="true">→</span>
       </a>
-      <a class="company-card" href="#detail-teamnova" data-portfolio-modal data-modal-title="Teamnova" data-modal-meta="2017 - 2018 · Mobile App Lead" data-modal-body="A startup building travel utility apps. I ran Popiece Android operations and developed and launched the Popiece iOS version from scratch, covering exchange-rate, widget, travel-expense, and calendar flows.">
-        <img src="/assets/images/company/teamnova.svg" alt="Teamnova logo">
-        <span>2017 - 2018</span>
-        <strong>Teamnova</strong>
-        <p>
-          <span class="company-intro">Travel-app startup</span>
-          <span class="company-work">I maintained Popiece Android and developed and launched the iOS version from scratch, covering exchange rates, travel-expense UI, widgets, and calendar flows.</span>
-        </p>
+      <a class="timeline-item" href="#detail-teamnova" data-portfolio-modal data-modal-title="Teamnova" data-modal-meta="2017 - 2018 / Mobile App Lead" data-modal-body="A startup building travel utility apps. I ran Popiece Android operations and developed and launched the Popiece iOS version from scratch, covering exchange-rate, widget, travel-expense, and calendar flows.">
+        <span class="timeline-period">2017 - 2018</span>
+        <span class="timeline-logo"><img src="/assets/images/company/teamnova.svg" alt="Teamnova logo"></span>
+        <span class="timeline-body">
+          <span class="timeline-title">Teamnova</span>
+          <span class="timeline-intro">Travel-app startup</span>
+          <span class="timeline-work">I maintained Popiece Android and developed and launched the iOS version from scratch, covering exchange rates, travel-expense UI, widgets, and calendar flows.</span>
+        </span>
+        <span class="timeline-hint" aria-hidden="true">→</span>
       </a>
-      <a class="company-card" href="#detail-diotek" data-portfolio-modal data-modal-title="DioTek" data-modal-meta="2013 - 2015 · OCR / Image Processing" data-modal-body="A software company known for handwriting recognition, dictionaries, and mobile OCR. I implemented OCR-related algorithms, handwriting/printed-text classification, notebook-line removal, and color correction.">
-        <img src="/assets/images/company/diotek.svg" alt="DioTek logo">
-        <span>2013 - 2015</span>
-        <strong>DioTek</strong>
-        <p>
-          <span class="company-intro">Handwriting-recognition and mobile OCR company</span>
-          <span class="company-work">I implemented OCR, handwriting/printed-text classification, notebook-line removal, and color correction.</span>
-        </p>
+      <a class="timeline-item" href="#detail-diotek" data-portfolio-modal data-modal-title="DioTek" data-modal-meta="2013 - 2015 / OCR / Image Processing" data-modal-body="A software company known for handwriting recognition, dictionaries, and mobile OCR. I implemented OCR-related algorithms, handwriting/printed-text classification, notebook-line removal, and color correction.">
+        <span class="timeline-period">2013 - 2015</span>
+        <span class="timeline-logo"><img src="/assets/images/company/diotek.svg" alt="DioTek logo"></span>
+        <span class="timeline-body">
+          <span class="timeline-title">DioTek</span>
+          <span class="timeline-intro">Handwriting-recognition and mobile OCR company</span>
+          <span class="timeline-work">I implemented OCR, handwriting/printed-text classification, notebook-line removal, and color correction.</span>
+        </span>
+        <span class="timeline-hint" aria-hidden="true">→</span>
       </a>
-      <a class="company-card" href="#detail-digitalaria" data-portfolio-modal data-modal-title="Digital Aria" data-modal-meta="2011 - 2013 · 3D GUI / R&D PM" data-modal-body="An embedded GUI framework company. I worked on rendering automation tests, context-aware 3D GUI, face/finger recognition, Android modules, and national R&D project management.">
-        <img src="/assets/images/company/digitalaria.svg" alt="Digital Aria logo">
-        <span>2011 - 2013</span>
-        <strong>Digital Aria</strong>
-        <p>
-          <span class="company-intro">Embedded GUI framework company</span>
-          <span class="company-work">I built rendering automation tests, 3D GUI features, face/finger recognition work, and handled R&D project coordination.</span>
-        </p>
+      <a class="timeline-item" href="#detail-digitalaria" data-portfolio-modal data-modal-title="Digital Aria" data-modal-meta="2011 - 2013 / 3D GUI / R&amp;D PM" data-modal-body="An embedded GUI framework company. I worked on rendering automation tests, context-aware 3D GUI, face/finger recognition, Android modules, and national R&amp;D project management.">
+        <span class="timeline-period">2011 - 2013</span>
+        <span class="timeline-logo"><img src="/assets/images/company/digitalaria.svg" alt="Digital Aria logo"></span>
+        <span class="timeline-body">
+          <span class="timeline-title">Digital Aria</span>
+          <span class="timeline-intro">Embedded GUI framework company</span>
+          <span class="timeline-work">I built rendering automation tests, 3D GUI features, face/finger recognition work, and handled R&amp;D project coordination.</span>
+        </span>
+        <span class="timeline-hint" aria-hidden="true">→</span>
       </a>
     </div>
   </section>
@@ -118,85 +127,31 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       </div>
     </article>
     <div class="project-teasers">
-      <a href="#side-projects" data-portfolio-modal data-modal-title="AI Session Recovery" data-modal-meta="claude-resume · codex-resume · 2026" data-modal-body="Tools for searching and resuming Claude Code and OpenAI Codex CLI work history through summaries, previews, and stable session handoff flows.">
+      <a href="#side-projects" data-portfolio-modal data-modal-title="AI Session Recovery" data-modal-meta="claude-resume / codex-resume / 2026" data-modal-body="Tools for searching and resuming Claude Code and OpenAI Codex CLI work history through summaries, previews, and stable session handoff flows.">
         <img src="/assets/images/codex-resume/codex-resume-raw-redacted.png" alt="codex-resume TUI screenshot">
-        <strong>AI Session Recovery</strong>
-        <p>Tools for searching and resuming Claude/Codex agent work history.</p>
+        <span>
+          <strong>AI Session Recovery</strong>
+          <p>Tools for searching and resuming Claude/Codex agent work history.</p>
+        </span>
       </a>
-      <a href="#detail-hotdealppom" data-portfolio-modal data-modal-title="HotDealppom" data-modal-meta="2016 - 2017 · Android / PHP / Hadoop / KoNLPy" data-modal-body="An Android/PHP/MariaDB recommendation experiment that collected product data from 11st, Coupang, and ppomppu, then tested interest-based product recommendations.">
+      <a href="#detail-hotdealppom" data-portfolio-modal data-modal-title="HotDealppom" data-modal-meta="2016 - 2017 / Android / PHP / Hadoop / KoNLPy" data-modal-body="An Android/PHP/MariaDB recommendation experiment that collected product data from 11st, Coupang, and ppomppu, then tested interest-based product recommendations.">
         <img src="/assets/portfolio/image025.png" alt="HotDealppom app screenshot">
-        <strong>HotDealppom</strong>
-        <p>Product crawling, word statistics, and interest-based recommendation in an Android side project.</p>
+        <span>
+          <strong>HotDealppom</strong>
+          <p>Product crawling, word statistics, and interest-based recommendation in an Android side project.</p>
+        </span>
       </a>
-      <a href="#detail-bikenavi" data-portfolio-modal data-modal-title="BikeNavi" data-modal-meta="2016 · Android / Maps / Tmap / PHP" data-modal-body="An Android bicycle-navigation project covering planning, LAMP backend, database work, Android app implementation, and Google Maps/Tmap/social API integration.">
+      <a href="#detail-bikenavi" data-portfolio-modal data-modal-title="BikeNavi" data-modal-meta="2016 / Android / Maps / Tmap / PHP" data-modal-body="An Android bicycle-navigation project covering planning, LAMP backend, database work, Android app implementation, and Google Maps/Tmap/social API integration.">
         <img src="/assets/portfolio/image019.jpg" alt="BikeNavi app screenshot">
-        <strong>BikeNavi</strong>
-        <p>Android navigation experiment with map APIs and real-ride demo videos.</p>
+        <span>
+          <strong>BikeNavi</strong>
+          <p>Android navigation experiment with map APIs and real-ride demo videos.</p>
+        </span>
       </a>
     </div>
   </section>
 
-  <dialog class="portfolio-modal" id="portfolio-modal" aria-labelledby="portfolio-modal-title">
-    <form method="dialog" class="portfolio-modal-shell">
-      <button class="modal-close" value="close" aria-label="Close">×</button>
-      <p class="eyebrow" id="portfolio-modal-meta"></p>
-      <h2 id="portfolio-modal-title"></h2>
-      <p id="portfolio-modal-body"></p>
-      <div id="portfolio-modal-content" class="portfolio-modal-content"></div>
-    </form>
-  </dialog>
-
-  <script>
-    const modal = document.querySelector('#portfolio-modal');
-    const modalTitle = document.querySelector('#portfolio-modal-title');
-    const modalMeta = document.querySelector('#portfolio-modal-meta');
-    const modalBody = document.querySelector('#portfolio-modal-body');
-    const modalContent = document.querySelector('#portfolio-modal-content');
-
-    function cloneDetailContent(selector) {
-      const target = document.querySelector(selector);
-      if (!target || !modalContent) return;
-
-      modalContent.replaceChildren();
-
-      if (target.matches('section')) {
-        modalContent.append(...Array.from(target.children).map((child) => child.cloneNode(true)));
-        return;
-      }
-
-      const root = target.closest('.company-heading, h2, h3, li') || target;
-      const boundary = root.matches('.company-heading')
-        ? '.company-heading, h1'
-        : root.matches('h2')
-          ? 'h1, h2, .company-heading'
-          : root.matches('h3')
-            ? 'h2, h3, .company-heading'
-            : 'h1, h2, h3, .company-heading';
-      modalContent.append(root.cloneNode(true));
-
-      let next = root.nextElementSibling;
-      while (next && !next.matches(boundary)) {
-        modalContent.append(next.cloneNode(true));
-        next = next.nextElementSibling;
-      }
-    }
-
-    document.querySelectorAll('[data-portfolio-modal]').forEach((card) => {
-      card.addEventListener('click', (event) => {
-        if (!modal || typeof modal.showModal !== 'function') return;
-        event.preventDefault();
-        modalTitle.textContent = card.dataset.modalTitle || '';
-        modalMeta.textContent = card.dataset.modalMeta || '';
-        modalBody.textContent = card.dataset.modalBody || '';
-        cloneDetailContent(card.getAttribute('href') || '#selected-work');
-        modal.showModal();
-      });
-    });
-
-    modal?.addEventListener('click', (event) => {
-      if (event.target === modal) modal.close();
-    });
-  </script>
+  <PortfolioModal />
 
   <nav class="section-links" aria-label="Portfolio sections">
     <a href="#selected-work">Selected Work</a>
@@ -209,54 +164,210 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   <section id="selected-work" class="section-panel">
     <p class="eyebrow">Selected Work</p>
     <h2>Turning repeated support and development problems into tools and workflows</h2>
-    <ul>
-      <li><strong>Mobile product development foundation</strong> — Built Android/iOS apps, REST APIs, database schemas, admin tools, map/location features, and product flows at G.Bike (a two-person engineering team with the CTO), Teamnova, and side projects.</li>
-      <li><strong>Computer Science foundation</strong> — B.S. and M.S. in Computer Science, with research experience in computer vision, pattern recognition, image processing, and distributed-system problem analysis.</li>
-      <li><strong>Image processing and OCR R&D</strong> — Implemented handwriting/printed-text classification, notebook-line detection and removal, color correction, rendering automation tests, and 3D GUI research work.</li>
-      <li><strong>Data platform engineering</strong> — Worked on CJ ENM data-platform migration, OpenShift and IBM Cloud Pak for Data integration, and operations involving Solr, MongoDB, Redis, Impala, Hive, and RabbitMQ.</li>
-      <li><strong>MCP-based support-agent workflows</strong> — Designed internal workflows connecting Slack, Outlook, wiki, ticket search, and local tools for response drafting, official URL checks, related-case search, aging-case triage, and escalation readiness checks.</li>
-      <li><strong>AI collaboration quality gates</strong> — Turned user feedback on a narrow AI-proposed heuristic into `validate:content`, which checks that posts, tag listings, and portfolio detail content have public reachable paths before deployment.</li>
-      <li><strong>AI Session Recovery</strong> — grouped claude-resume and codex-resume as one tool family for searching, summarizing, previewing, and resuming Claude Code and OpenAI Codex CLI work history.</li>
-      <li><strong>linkedin-posting-mcp</strong> — A local MCP server focused on approval-based LinkedIn posting workflow, intentionally avoiding scraping and DM automation.</li>
-      <li><strong>CHBP Monitor (Kiro-based Case Handling Best Practice Monitoring)</strong> — An internal monitoring platform that flags handling-standard deviations and missing progress updates on customer cases and internal service-team escalation tickets, then sends managers digests and engineers personal alerts. It combines on-call screenshot OCR, manager-chain lookup, and English escalation-email generation in one flow, started in Korea and expanded to Japan, Taiwan, and ANZ, and won a Quality Culture Board Story Award (2026.11).</li>
-    </ul>
+    <p class="section-lead">The same method runs through the whole career: split a problem into observable units, then fix repeated judgment calls in documentation and tooling.</p>
+
+    <div class="section-body">
+      <div class="bento-grid">
+        <article class="bento-card flagship">
+          <span class="bento-tag">Flagship</span>
+          <h3>CHBP Monitor</h3>
+          <span class="bento-sub">Kiro-based Case Handling Best Practice Monitoring</span>
+          <p>An internal monitoring platform that flags handling-standard deviations and missing progress updates on customer cases and internal service-team escalation tickets, then sends managers digests and engineers personal alerts. It combines on-call screenshot OCR, manager-chain lookup, and English escalation-email generation in one flow, started in Korea and expanded to Japan, Taiwan, and ANZ, and won a Quality Culture Board Story Award (2026.11).</p>
+          <div class="bento-meta">
+            <span>2026</span>
+            <span>Kiro</span>
+            <span>On-call OCR</span>
+            <span>Manager digest</span>
+            <span>KR → JP / TW / ANZ</span>
+            <span>Award 2026.11</span>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-tag">Product</span>
+          <h3>Mobile product development foundation</h3>
+          <p>Built Android/iOS apps, REST APIs, database schemas, admin tools, map/location features, and product flows at G.Bike (a two-person engineering team with the CTO), Teamnova, and side projects.</p>
+          <div class="bento-meta"><span>Android</span><span>iOS</span><span>REST API</span></div>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-tag">Foundation</span>
+          <h3>Computer Science foundation</h3>
+          <p>B.S. and M.S. in Computer Science, with research experience in computer vision, pattern recognition, image processing, and distributed-system problem analysis.</p>
+          <div class="bento-meta"><span>Computer Vision</span><span>Pattern Recognition</span></div>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-tag">R&amp;D</span>
+          <h3>Image processing and OCR R&amp;D</h3>
+          <p>Implemented handwriting/printed-text classification, notebook-line detection and removal, color correction, rendering automation tests, and 3D GUI research work.</p>
+          <div class="bento-meta"><span>OCR</span><span>Image Processing</span><span>3D GUI</span></div>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-tag">Data</span>
+          <h3>Data platform engineering</h3>
+          <p>Worked on CJ ENM data-platform migration, OpenShift and IBM Cloud Pak for Data integration, and operations involving Solr, MongoDB, Redis, Impala, Hive, and RabbitMQ.</p>
+          <div class="bento-meta"><span>OpenShift</span><span>CP4D</span><span>Solr</span><span>Hive</span></div>
+        </article>
+
+        <article class="bento-card span-2">
+          <span class="bento-tag">AI Workflow</span>
+          <h3>MCP-based support-agent workflows</h3>
+          <p>Designed internal workflows connecting Slack, Outlook, wiki, ticket search, and local tools for response drafting, official URL checks, related-case search, aging-case triage, and escalation readiness checks.</p>
+          <div class="bento-meta"><span>MCP</span><span>Slack</span><span>Outlook</span><span>Ticket search</span></div>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-tag">Quality</span>
+          <h3>AI collaboration quality gates</h3>
+          <p>Turned user feedback on a narrow AI-proposed heuristic into <code>validate:content</code>, which checks that posts, tag listings, and portfolio detail content have public reachable paths before deployment.</p>
+          <div class="bento-meta"><span>Validators</span><span>CI</span></div>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-tag">Tooling</span>
+          <h3>AI Session Recovery</h3>
+          <p>Grouped claude-resume and codex-resume as one tool family for searching, summarizing, previewing, and resuming Claude Code and OpenAI Codex CLI work history.</p>
+          <div class="bento-meta"><span>Python</span><span>Textual</span><span>Node.js</span></div>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-tag">Tooling</span>
+          <h3>linkedin-posting-mcp</h3>
+          <p>A local MCP server focused on an approval-based LinkedIn posting workflow, intentionally avoiding scraping and DM automation.</p>
+          <div class="bento-meta"><span>MCP</span><span>Approval flow</span></div>
+        </article>
+      </div>
+    </div>
   </section>
 
   <section id="aws-impact" class="section-panel">
     <p class="eyebrow">AWS / OpenSearch</p>
     <h2>AWS Analytics Support and OpenSearch SME work</h2>
-    <h3>Recognition and Growth</h3>
-    <ul>
-      <li>2023.05: Accredited as an <strong>Amazon OpenSearch Service SME</strong> (internal Tier-3 accreditation for global escalation work).</li>
-      <li>2023.10: Promoted to Cloud Support Engineer II.</li>
-      <li>2024.12: <strong>AWSome All-Star</strong> recognition for stabilizing a large OpenSearch production cluster.</li>
-      <li>2025.02: <strong>APJ Area of the Year</strong> leadership recognition.</li>
-      <li>2025.12: Selected as an <strong>APJ Top ~100 Kiro / Q Developer CLI Power User</strong> by the AWS Developer Tools team across APJ Support Engineering.</li>
-      <li>2026.02: Earned <strong>AWS Certified Solutions Architect - Associate</strong>.</li>
-      <li>2026.11: <strong>Quality Culture Board Story Award</strong> for the CHBP Monitor work.</li>
-    </ul>
-    <h3>Representative Customer Wins</h3>
-    <ul>
-      <li><strong>AWS Countdown Premium (CDP) region migration (ended 2026.11)</strong> — OpenSearch engineer on a region migration. Validated the replication plan against live domains, reproduced every prerequisite in a test environment (finding a public documentation error), reviewed the cutover runbook a week ahead, and monitored a production cutover with <strong>zero server-side errors</strong>.</li>
-      <li>Helped stabilize a large OpenSearch cluster affected by master-node resource pressure and unassigned shards through service-team escalation, monitoring, red-index diagnostics, and node-optimization guidance.</li>
-      <li>Supported a production launch migrating from HBase to OpenSearch by reviewing shard strategy, CloudWatch metrics, and replica-placement principles.</li>
-      <li>Investigated OpenSearch Ingestion Pipeline integration failures with an external SaaS by reproducing the issue and reviewing open-source code to isolate the authentication root cause.</li>
-      <li>Independently verified an OpenSearch Console Packages tab blank issue and prevented premature case closure caused by an incorrect deployment assumption.</li>
-    </ul>
-    <h3>Process Improvement and Automation</h3>
-    <ul>
-      <li><strong>CHBP Monitor (Kiro-based)</strong> — Detects handling-standard deviations and missing updates on cases and escalation tickets, then sends managers digests and engineers personal daily alerts; combines on-call screenshot OCR, manager-chain lookup, and escalation-email generation in a single workflow.</li>
-      <li><strong>OpenSearch ELB log-analysis transition</strong> — Documented the new integrated environment and shared adoption guidance with Korea, Japan, and Taiwan teams.</li>
-      <li><strong>AWS Countdown Premium Korea escalation runbook</strong> — Consolidated pre-event, event-day, and post-event roles and escalation contacts into a single reference.</li>
-      <li><strong>Analytics onboarding material</strong> — Maintained wiki and broadcast-style materials for OpenSearch internal tools, CloudWatch metrics, and ELB access-log analysis.</li>
-    </ul>
-    <h3>Mentoring and Knowledge Sharing</h3>
-    <ul>
-      <li>Provided OpenSearch L3 SME consultancy, peer review, and escalation-direction guidance.</li>
-      <li>Mentored OpenSearch SME candidates through mock sessions, material curation, and case-based analysis practice.</li>
-      <li>Shared Analytics case studies and maintained internal best-practice wiki content.</li>
-      <li>Participated as an aging-case reviewer and PS / LP / Tech LOOP interviewer.</li>
-    </ul>
+    <p class="section-lead">Starting from the internal Tier-3 accreditation that handles global escalations, the same standard carried through operations automation and knowledge sharing.</p>
+
+    <div class="section-body">
+      <div class="subsection">
+        <h3 class="subsection-title">Recognition and Growth</h3>
+        <div class="award-list">
+          <div class="award-item">
+            <span class="award-date">2023.05</span>
+            <span class="award-body">
+              <span class="award-title">Amazon OpenSearch Service SME</span>
+              <span class="award-desc">Internal Tier-3 accreditation for global escalation work.</span>
+            </span>
+          </div>
+          <div class="award-item">
+            <span class="award-date">2023.10</span>
+            <span class="award-body">
+              <span class="award-title">Promoted to Cloud Support Engineer II</span>
+            </span>
+          </div>
+          <div class="award-item">
+            <span class="award-date">2024.12</span>
+            <span class="award-body">
+              <span class="award-title">AWSome All-Star</span>
+              <span class="award-desc">Recognition for stabilizing a large OpenSearch production cluster.</span>
+            </span>
+          </div>
+          <div class="award-item">
+            <span class="award-date">2025.02</span>
+            <span class="award-body">
+              <span class="award-title">APJ Area of the Year</span>
+              <span class="award-desc">APJ Support Engineering leadership recognition.</span>
+            </span>
+          </div>
+          <div class="award-item">
+            <span class="award-date">2025.12</span>
+            <span class="award-body">
+              <span class="award-title">APJ Top ~100 Kiro / Q Developer CLI Power User</span>
+              <span class="award-desc">Selected by the AWS Developer Tools team across APJ Support Engineering.</span>
+            </span>
+          </div>
+          <div class="award-item">
+            <span class="award-date">2026.02</span>
+            <span class="award-body">
+              <span class="award-title">AWS Certified Solutions Architect - Associate</span>
+            </span>
+          </div>
+          <div class="award-item">
+            <span class="award-date">2026.11</span>
+            <span class="award-body">
+              <span class="award-title">Quality Culture Board Story Award</span>
+              <span class="award-desc">For the CHBP Monitor work.</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Representative Customer Wins</h3>
+        <div class="case-grid">
+          <article class="case-card wide">
+            <h4>AWS Countdown Premium (CDP) region migration</h4>
+            <p>OpenSearch engineer on a region migration. Validated the replication plan against live domains, reproduced every prerequisite in a test environment (finding a public documentation error), reviewed the cutover runbook a week ahead, and monitored a production cutover with zero server-side errors.</p>
+            <div class="case-meta"><span>Ended 2026.11</span><span>Zero server errors</span><span>Doc error found</span><span>Runbook reviewed</span></div>
+          </article>
+          <article class="case-card">
+            <h4>Large OpenSearch cluster stabilization</h4>
+            <p>Helped stabilize a cluster affected by master-node resource pressure and unassigned shards through service-team escalation, monitoring, red-index diagnostics, and node-optimization guidance.</p>
+            <div class="case-meta"><span>Escalation</span><span>Red-index diagnostics</span><span>Node tuning</span></div>
+          </article>
+          <article class="case-card">
+            <h4>HBase to OpenSearch production launch</h4>
+            <p>Supported a production launch migrating from HBase to OpenSearch by reviewing shard strategy, CloudWatch metrics, and replica-placement principles.</p>
+            <div class="case-meta"><span>Shard strategy</span><span>CloudWatch</span><span>Replica placement</span></div>
+          </article>
+          <article class="case-card">
+            <h4>OpenSearch Ingestion Pipeline auth issue</h4>
+            <p>Investigated integration failures with an external SaaS by reproducing the issue and reviewing open-source code to isolate the authentication root cause.</p>
+            <div class="case-meta"><span>Ingestion</span><span>Root cause</span></div>
+          </article>
+          <article class="case-card">
+            <h4>Console Packages tab blank issue</h4>
+            <p>Independently verified a deployment failure and prevented premature case closure caused by an incorrect assumption.</p>
+            <div class="case-meta"><span>Independent check</span><span>Case quality</span></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Process Improvement and Automation</h3>
+        <div class="case-grid">
+          <article class="case-card">
+            <h4>CHBP Monitor (Kiro-based)</h4>
+            <p>Detects handling-standard deviations and missing updates on cases and escalation tickets, then sends managers digests and engineers personal daily alerts; combines on-call screenshot OCR, manager-chain lookup, and escalation-email generation in a single workflow.</p>
+            <div class="case-meta"><span>Daily digest</span><span>OCR</span><span>Escalation mail</span></div>
+          </article>
+          <article class="case-card">
+            <h4>OpenSearch ELB log-analysis transition</h4>
+            <p>Documented the new integrated environment and shared adoption guidance with Korea, Japan, and Taiwan teams.</p>
+            <div class="case-meta"><span>Migration guide</span><span>APJ rollout</span></div>
+          </article>
+          <article class="case-card">
+            <h4>AWS Countdown Premium Korea escalation runbook</h4>
+            <p>Consolidated pre-event, event-day, and post-event roles and escalation contacts into a single reference.</p>
+            <div class="case-meta"><span>Runbook</span><span>Single source</span></div>
+          </article>
+          <article class="case-card">
+            <h4>Analytics onboarding material</h4>
+            <p>Maintained wiki and broadcast-style materials for OpenSearch internal tools, CloudWatch metrics, and ELB access-log analysis.</p>
+            <div class="case-meta"><span>Wiki</span><span>Broadcast</span></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Mentoring and Knowledge Sharing</h3>
+        <ul class="plain-list">
+          <li>Provided OpenSearch L3 SME consultancy, peer review, and escalation-direction guidance.</li>
+          <li>Mentored OpenSearch SME candidates through mock sessions, material curation, and case-based analysis practice.</li>
+          <li>Shared Analytics case studies and maintained internal best-practice wiki content.</li>
+          <li>Participated as an aging-case reviewer and PS / LP / Tech LOOP interviewer.</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section id="detailed-resume" class="section-panel" hidden aria-hidden="true">
@@ -298,11 +409,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <li>Built a handwriting-versus-printed-text classifier using eleven word-image features and a genetic algorithm for feature selection.</li>
       <li>Implemented OCR preprocessing and quality-improvement work including notebook-line detection/removal, color correction, and dithering.</li>
     </ul>
-    <h3 id="career-digitalaria">Digital Aria <small>2011.12-2013.04 · Research Engineer / R&D PM</small></h3>
+    <h3 id="career-digitalaria">Digital Aria <small>2011.12-2013.04 · Research Engineer / R&amp;D PM</small></h3>
     <ul>
       <li>Implemented rendering-test automation at an embedded GUI framework and 3D UI technology company.</li>
-      <li>Worked on context-aware 3D GUI, face/finger recognition, Android modules, and related R&D tasks.</li>
-      <li>Coordinated external vendors, partner institutions, schedules, and deliverables as a KOCCA national R&D project PM.</li>
+      <li>Worked on context-aware 3D GUI, face/finger recognition, Android modules, and related R&amp;D tasks.</li>
+      <li>Coordinated external vendors, partner institutions, schedules, and deliverables as a KOCCA national R&amp;D project PM.</li>
       <li>Handled implementation, testing, documentation, and collaboration before research outputs moved toward productization.</li>
     </ul>
   </section>
@@ -310,49 +421,153 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   <section id="side-projects" class="section-panel">
     <p class="eyebrow">Side Projects</p>
     <h2>Side Project Record</h2>
-    <h3>AI Session Recovery <small>claude-resume / codex-resume</small></h3>
-    <ul>
-      <li><strong>Shared problem</strong> — recover useful work memory from long local JSONL session logs without manually opening every conversation.</li>
-      <li><strong>claude-resume</strong> — Python/Textual two-panel TUI that finds Claude Code sessions through LLM-generated summaries and resumes the selected conversation.</li>
-      <li><strong>codex-resume</strong> — Windows-friendly Node.js tool for searching OpenAI Codex CLI session logs and resuming a selected session reliably.</li>
-      <li><strong>Implementation points</strong> — timestamp-based sorting, recursive self-invocation filtering, Windows CMD/PowerShell UTF-8 handling, and dependency-light picker/doctor/list/index/resume flows.</li>
-    </ul>
-    <h3>linkedin-posting-mcp / AI Workflow</h3>
-    <ul>
-      <li>Designed around LinkedIn API permission constraints, using approval-based drafts and posting checklists instead of automatic posting.</li>
-      <li>Documented agent handoff, session recovery, public/private repository boundaries, and adaptive-layout decisions as AI Workflow notes.</li>
-      <li>After a portfolio-detail regression, replaced brittle node-shape checks with an explicit content-reachability manifest enforced by GitHub Actions.</li>
-    </ul>
-    <h3>Early Android Projects</h3>
-    <ul>
-      <li id="project-hotdealppom"><strong>HotDealppom</strong> — Android/PHP/MariaDB recommendation experiment collecting product data from 11st, Coupang, and ppomppu, then testing Hadoop, Flume, MapReduce, and KoNLPy-based word statistics.</li>
-      <li><strong>BikeNavi</strong> — Bicycle navigation project covering planning, LAMP server, database, Android app, Google Maps, Tmap, and social API integration.</li>
-      <li><strong>Group Contacts</strong> — Early Android contact-management project focused on animation and address-book UX learning.</li>
-    </ul>
+    <p class="section-lead">Problems that repeated at work became personal tools first; only the flows that proved themselves went back into the job.</p>
+
+    <div class="section-body">
+      <div class="project-grid">
+        <article class="project-card wide">
+          <div class="project-head">
+            <h3>AI Session Recovery</h3>
+            <span class="project-meta">claude-resume / codex-resume / 2026</span>
+          </div>
+          <p>A tool family for recovering useful work memory from long local JSONL session logs without manually opening every conversation.</p>
+          <ul class="plain-list">
+            <li><strong>claude-resume</strong> Python/Textual two-panel TUI that finds Claude Code sessions through LLM-generated summaries and resumes the selected conversation.</li>
+            <li><strong>codex-resume</strong> Windows-friendly Node.js tool for searching OpenAI Codex CLI session logs and resuming a selected session reliably.</li>
+            <li><strong>Implementation points</strong> timestamp-based sorting, recursive self-invocation filtering, Windows CMD/PowerShell UTF-8 handling, and dependency-light picker/doctor/list/index/resume flows.</li>
+          </ul>
+        </article>
+
+        <article class="project-card">
+          <div class="project-head">
+            <h3>linkedin-posting-mcp / AI Workflow</h3>
+          </div>
+          <ul class="plain-list">
+            <li>Designed around LinkedIn API permission constraints, using approval-based drafts and posting checklists instead of automatic posting.</li>
+            <li>Documented agent handoff, session recovery, public/private repository boundaries, and adaptive-layout decisions as AI Workflow notes.</li>
+            <li>After a portfolio-detail regression, replaced brittle node-shape checks with an explicit content-reachability manifest enforced by GitHub Actions.</li>
+          </ul>
+        </article>
+
+        <article class="project-card">
+          <div class="project-head">
+            <h3>Early Android Projects</h3>
+            <span class="project-meta">2016 - 2017</span>
+          </div>
+          <ul class="plain-list">
+            <li id="project-hotdealppom"><strong>HotDealppom</strong> Android/PHP/MariaDB recommendation experiment collecting product data from 11st, Coupang, and ppomppu, then testing Hadoop, Flume, MapReduce, and KoNLPy-based word statistics.</li>
+            <li><strong>BikeNavi</strong> Bicycle navigation project covering planning, LAMP server, database, Android app, Google Maps, Tmap, and social API integration.</li>
+            <li><strong>Group Contacts</strong> Early Android contact-management project focused on animation and address-book UX learning.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
   </section>
 
   <section id="skills" class="section-panel">
     <p class="eyebrow">Skills</p>
     <h2>Core Capabilities</h2>
-    <ul>
-      <li>AWS Analytics operations and troubleshooting: OpenSearch, Kinesis, QuickSight, CloudWatch, S3, EC2, IAM.</li>
-      <li>Distributed-system and data-pipeline troubleshooting, query optimization, ingestion design, and enterprise migration.</li>
-      <li>AI-assisted engineering workflows using Claude Code, Claude API, OpenAI Codex CLI, MCP, and local automation tools.</li>
-      <li>Android, iOS, Python, Kotlin, PHP, C++, MySQL/MariaDB, Hadoop, Solr, Elasticsearch/OpenSearch, Redis, MongoDB, Impala, Hive.</li>
-    </ul>
+    <p class="section-lead">Cloud analytics operations, data pipelines, product engineering, and AI-assisted workflows run as one practice.</p>
+
+    <div class="section-body">
+      <div class="skill-groups">
+        <article class="skill-group">
+          <h3>AWS Analytics</h3>
+          <p>Service operations, troubleshooting, query optimization, and ingestion design.</p>
+          <div class="chip-row">
+            <span class="chip">OpenSearch</span>
+            <span class="chip">Kinesis</span>
+            <span class="chip">QuickSight</span>
+            <span class="chip">CloudWatch</span>
+            <span class="chip">S3</span>
+            <span class="chip">EC2</span>
+            <span class="chip">IAM</span>
+          </div>
+        </article>
+        <article class="skill-group">
+          <h3>Data Platform</h3>
+          <p>Distributed-system and data-pipeline troubleshooting, performance optimization, and enterprise migration.</p>
+          <div class="chip-row">
+            <span class="chip">Hadoop</span>
+            <span class="chip">Solr</span>
+            <span class="chip">Elasticsearch/OpenSearch</span>
+            <span class="chip">Redis</span>
+            <span class="chip">MongoDB</span>
+            <span class="chip">Impala</span>
+            <span class="chip">Hive</span>
+            <span class="chip">MySQL/MariaDB</span>
+          </div>
+        </article>
+        <article class="skill-group">
+          <h3>Engineering</h3>
+          <p>Mobile product and backend implementation.</p>
+          <div class="chip-row">
+            <span class="chip">Android</span>
+            <span class="chip">iOS</span>
+            <span class="chip">Python</span>
+            <span class="chip">Kotlin</span>
+            <span class="chip">PHP</span>
+            <span class="chip">C++</span>
+          </div>
+        </article>
+        <article class="skill-group">
+          <h3>AI Workflow</h3>
+          <p>AI-assisted engineering workflows using Claude Code, Claude API, OpenAI Codex CLI, MCP, and local automation tools.</p>
+          <div class="chip-row">
+            <span class="chip">Claude Code</span>
+            <span class="chip">Claude API</span>
+            <span class="chip">OpenAI Codex CLI</span>
+            <span class="chip">MCP</span>
+          </div>
+        </article>
+      </div>
+    </div>
   </section>
 
   <section id="education" class="section-panel">
     <p class="eyebrow">Education / Research</p>
     <h2>Education, Certifications, Research</h2>
-    <ul>
-      <li><strong>Hanyang University, M.S. in Computer Science</strong> (2010.03-2012.02, 4.14/4.50)</li>
-      <li><strong>Korea Polytechnic University, B.S. in Computer Science</strong> (2006.03-2010.02, 4.24/4.5)</li>
-      <li>Dongbuk High School (2002.03-2005.02)</li>
-      <li>AWS Certified Solutions Architect - Associate, Amazon OpenSearch Service SME (internal Tier-3 accreditation), OCP 10g, Engineer Information Processing.</li>
-      <li>Research experience in computer vision, pattern recognition, image processing, infrared-image segmentation, and stereo-image feature matching.</li>
-      <li>Military service: Technical Research Personnel program (2012.02.21-2015.02.20).</li>
-    </ul>
+
+    <div class="section-body">
+      <div class="edu-grid">
+        <article class="edu-card">
+          <span class="edu-degree">M.S.</span>
+          <strong>Hanyang University, Computer Science</strong>
+          <span class="edu-school">Graduate school</span>
+          <div class="edu-meta"><span>2010.03 - 2012.02</span><span>4.14 / 4.50</span></div>
+        </article>
+        <article class="edu-card">
+          <span class="edu-degree">B.S.</span>
+          <strong>Korea Polytechnic University, Computer Science</strong>
+          <span class="edu-school">Undergraduate</span>
+          <div class="edu-meta"><span>2006.03 - 2010.02</span><span>4.24 / 4.5</span></div>
+        </article>
+        <article class="edu-card">
+          <span class="edu-degree">High School</span>
+          <strong>Dongbuk High School</strong>
+          <span class="edu-school">Seoul</span>
+          <div class="edu-meta"><span>2002.03 - 2005.02</span></div>
+        </article>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Certifications</h3>
+        <div class="chip-row">
+          <span class="chip mono">AWS Certified Solutions Architect - Associate</span>
+          <span class="chip mono">Amazon OpenSearch Service SME · internal Tier-3</span>
+          <span class="chip mono">OCP 10g</span>
+          <span class="chip mono">Engineer Information Processing</span>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Research</h3>
+        <ul class="plain-list">
+          <li>Research experience in computer vision, pattern recognition, image processing, infrared-image segmentation, and stereo-image feature matching.</li>
+          <li>Military service: Technical Research Personnel program (2012.02.21-2015.02.20).</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <details id="full-records" class="resume-details portfolio-archive" hidden aria-hidden="true">
@@ -360,7 +575,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <p class="eyebrow">Full Records</p>
     <h2>Full Career, Project, Academic, and Personal Statement Record</h2>
 
-    <h1>Career Details</h1>
+    <h1 id="career-details">Career Details</h1>
     <h2 id="detail-aws">Amazon Web Services (AWS) <small>2022.04-Present · Remote · Analytics</small></h2>
     <ul>
       <li>Company: global public cloud service provider.</li>
@@ -377,7 +592,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <ul>
       <li>Led enterprise big-data platform build and operation work.</li>
       <li>IBM Cloud Pak for Data migration for the CJ ENM big-data platform: portal analysis, CP4D API changes, Kubernetes project-creation API rebuild, MariaDB schema work, and IBM/InfraSoft/OpenShift collaboration.</li>
-      <li>Additional work: CJ CheilJedang BDP HR DB and Active Directory integration, CJ ENM Tibuzz API integration (OOZIE workflow and JSON parsing fixes), CheilJedang Instagram keyword crawler moved from MongoDB to HDFS/Hive, CJ Logistics invoice extraction with Netezza SQL and Cubix upload, LG H&H sales-order system operations (eBay channel expansion and authentication-change maintenance), used-car price-prediction crawler, CGV social-data channel expansion, CJ ENM visualization solution, and CGV AI Competitor operations.</li>
+      <li>Additional work: CJ CheilJedang BDP HR DB and Active Directory integration, CJ ENM Tibuzz API integration (OOZIE workflow and JSON parsing fixes), CheilJedang Instagram keyword crawler moved from MongoDB to HDFS/Hive, CJ Logistics invoice extraction with Netezza SQL and Cubix upload, LG H&amp;H sales-order system operations (eBay channel expansion and authentication-change maintenance), used-car price-prediction crawler, CGV social-data channel expansion, CJ ENM visualization solution, and CGV AI Competitor operations.</li>
       <li>Technologies: Python, Java, Linux, MongoDB, Solr, Redis, Impala, Hive, MariaDB, Spring, OpenShift, Kubernetes, IBM Cloud Pak for Data, RabbitMQ, Oozie, Hue.</li>
     </ul>
 
@@ -414,7 +629,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <h2 id="detail-digitalaria">Digital Aria <small>2011.12-2013.04 · Research Engineer</small></h2>
     <ul>
       <li>Built version-based rendering automation tests and context-aware smart 3D GUI technology.</li>
-      <li>Managed a KOCCA national R&D project and coordinated vendors and partner institutions.</li>
+      <li>Managed a KOCCA national R&amp;D project and coordinated vendors and partner institutions.</li>
       <li>Worked on Kinect motion recognition, single-camera face/finger recognition, Android voice-recognition modules, and keyword extraction.</li>
       <li>Technologies: C++ MFC, Android Java, Ruby, SVN, Jira, Confluence, Fisheye.</li>
     </ul>
@@ -424,29 +639,29 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <a href="/assets/portfolio/image018.png"><img src="/assets/portfolio/image018.png" alt="Digital Aria project screen 3"></a>
     </div>
 
-    <h1>Side Project Details</h1>
-    <h2>claude-resume <small>2026.05</small></h2>
+    <h1 id="side-project-details">Side Project Details</h1>
+    <h2 id="detail-claude-resume">claude-resume <small>2026.05</small></h2>
     <ul>
       <li>Interactive two-panel TUI that summarizes Claude Code history with LLM calls and resumes the chosen session.</li>
       <li>Key decisions: no separate LLM API key, Textual-based modern TUI, JSONL timestamp sorting, recursive-session filtering, and temporary-file handoff.</li>
       <li><a href="https://github.com/ytkim4558/claude-resume">Repository</a></li>
     </ul>
 
-    <h2>claude-toolkit <small>2026.05-Present</small></h2>
+    <h2 id="detail-claude-toolkit">claude-toolkit <small>2026.05-Present</small></h2>
     <ul>
       <li>Reusable Claude Code skills including LinkedIn draft generation and Adobe Firefly prompt conversion.</li>
       <li>Uses a realistic "high-quality draft plus checklist" pattern where public APIs or posting permissions are constrained.</li>
       <li><a href="https://github.com/ytkim4558/claude-toolkit">Repository and wiki</a></li>
     </ul>
 
-    <h2>codex-resume <small>2026.05</small></h2>
+    <h2 id="detail-codex-resume">codex-resume <small>2026.05</small></h2>
     <ul>
       <li>Scans local Codex JSONL logs, extracts session metadata and previews, and resumes a selected session through Codex CLI.</li>
-      <li>Uses only Node.js built-in modules and provides `doctor`, `list`, `list --json`, `index`, and `resume` commands.</li>
+      <li>Uses only Node.js built-in modules and provides <code>doctor</code>, <code>list</code>, <code>list --json</code>, <code>index</code>, and <code>resume</code> commands.</li>
       <li><a href="https://github.com/ytkim4558/codex-resume">Repository</a></li>
     </ul>
 
-    <h2>Early Android Side Projects <small>2016-2017</small></h2>
+    <h2 id="detail-early-android">Early Android Side Projects <small>2016-2017</small></h2>
     <h3 id="detail-hotdealppom">HotDealppom</h3>
     <ul>
       <li>Product recommendation app using user-interest signals from 11st, Coupang, and ppomppu data.</li>
@@ -475,7 +690,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <a href="/assets/portfolio/image023.png"><img src="/assets/portfolio/image023.png" alt="BikeNavi screen 5"></a>
     </div>
 
-    <h1>Certifications, Language, Awards, and Research</h1>
+    <h1 id="credentials">Certifications, Language, Awards, and Research</h1>
     <ul>
       <li>AWS Certified Solutions Architect - Associate (2026.02-2029.02).</li>
       <li>Amazon OpenSearch Service SME (internal Tier-3 accreditation, 2023.05).</li>
@@ -485,13 +700,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <li>Award: encouragement prize for algorithm implementation, Korea Polytechnic University, 2008.11.20.</li>
       <li>Education: Hanyang University M.S. in Computer Science (2010.03-2012.02, 4.14/4.50); Korea Polytechnic University B.S. in Computer Science (2006.03-2010.02, 4.24/4.5).</li>
     </ul>
-    <h2>Academic and Research Activities</h2>
+    <h2 id="academic-research">Academic and Research Activities</h2>
     <ul>
       <li>Research projects on cluttered-target tracking, multi-target tracking, and infrared clutter separation/tracking.</li>
       <li>Publications on infrared-image segmentation, stereo-image feature matching, triangle-similarity-based matching, and image-resolution enhancement.</li>
       <li>Patents and software registrations related to matching-pair classification, character recognition, stereo matching, and triangle-similarity-based feature matching.</li>
     </ul>
-    <h2>Personal Statement</h2>
+    <h2 id="personal-statement">Personal Statement</h2>
     <p>As an AWS Cloud Support Engineer II, I bring more than ten years of engineering experience across cloud analytics, data platforms, mobile applications, computer vision, backend APIs, and database design.</p>
     <p>My strength is diagnosing complex distributed-system issues, improving data workflows, and turning repeated operational problems into reusable tools and workflows. I have worked with developers, infrastructure engineers, service teams, and business stakeholders to deliver scalable, reliable systems and practical customer outcomes.</p>
   </details>

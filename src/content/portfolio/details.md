@@ -22,19 +22,19 @@ title: "전체 경력·프로젝트·학술 기록"
 - 실시간 분석 및 시각화 솔루션 아키텍처 권장사항 제공
 
 ### 주요 성과·도구
-- **CHBP Monitor (Kiro 기반 Case Handling Best Practice Monitoring)** — 고객 케이스와 내부 서비스팀 escalation 티켓에서 핸들링 기준 이탈·진행상황 누락을 탐지해 매니저에게 다음 조치가 담긴 요약, 엔지니어에게 개인 케이스 일일 알림을 발송. 온콜 스크린샷 OCR, 매니저 체인 lookup, 영문 escalation 메일 생성을 하나의 흐름으로 통합. 한국에서 시작해 일본·대만·ANZ 매니저 요청으로 확장했고 **Quality Culture Board Story Award(2026.11)** 수상
-- **AWS Countdown Premium(CDP) 리전 마이그레이션 (2026.11 종료)** — 리전 이전 OpenSearch 담당. 복제 계획을 실제 도메인과 대조해 검증하고, 테스트 환경에서 전제조건을 재현하는 과정에서 공개 문서 오류를 발견. 컷오버 1주 전 런북을 검토하고 프로덕션 컷오버를 모니터링해 **서버 오류 0건** 확인
-- **ELB log-analysis tool migration** — dependency deprecation에 맞춰 사내 로그 분석 도구를 이전하고 팀 워크플로 복구
-- **AWS Countdown Premium 한국어 플레이북** — 한국 리전 runbook 작성·유지
+- **CHBP Monitor (Kiro 기반 Case Handling Best Practice Monitoring)**<br>고객 케이스와 내부 서비스팀 escalation 티켓에서 핸들링 기준 이탈·진행상황 누락을 탐지해 매니저에게 다음 조치가 담긴 요약, 엔지니어에게 개인 케이스 일일 알림을 발송. 온콜 스크린샷 OCR, 매니저 체인 lookup, 영문 escalation 메일 생성을 하나의 흐름으로 통합. 한국에서 시작해 일본·대만·ANZ 매니저 요청으로 확장했고 **Quality Culture Board Story Award(2026.11)** 수상
+- **AWS Countdown Premium(CDP) 리전 마이그레이션 (2026.11 종료)**<br>리전 이전 OpenSearch 담당. 복제 계획을 실제 도메인과 대조해 검증하고, 테스트 환경에서 전제조건을 재현하는 과정에서 공개 문서 오류를 발견. 컷오버 1주 전 런북을 검토하고 프로덕션 컷오버를 모니터링해 **서버 오류 0건** 확인
+- **ELB log-analysis tool migration**<br>dependency deprecation에 맞춰 사내 로그 분석 도구를 이전하고 팀 워크플로 복구
+- **AWS Countdown Premium 한국어 플레이북**<br>한국 리전 runbook 작성·유지
 
 ### 주요 인정/승급
-- 2023.05 **Amazon OpenSearch Service SME** — 전 세계 escalation을 처리하는 사내 Tier-3 인증 (accredited member)
+- 2023.05 **Amazon OpenSearch Service SME**<br>전 세계 escalation을 처리하는 사내 Tier-3 인증 (accredited member)
 - 2023.10 Cloud Support Engineer II 승급
-- 2024.12 **AWSome All-Star** — AWSome program 최상위 tier, 대규모 OpenSearch production 클러스터 안정화
-- 2025.02 **APJ Area of the Year** — APJ Support Engineering 리더십 인정
-- 2025.12 **APJ Top ~100 Kiro / Q Developer CLI Power User** — APJ Support Engineering 조직 내 AWS Developer Tools 팀 선정, MCP·AI agent 개선 캠페인 use-case 기여
+- 2024.12 **AWSome All-Star**<br>AWSome program 최상위 tier, 대규모 OpenSearch production 클러스터 안정화
+- 2025.02 **APJ Area of the Year**<br>APJ Support Engineering 리더십 인정
+- 2025.12 **APJ Top ~100 Kiro / Q Developer CLI Power User**<br>APJ Support Engineering 조직 내 AWS Developer Tools 팀 선정, MCP·AI agent 개선 캠페인 use-case 기여
 - 2026.02 **AWS Certified Solutions Architect – Associate** 취득
-- 2026.11 **Quality Culture Board Story Award** — CHBP Monitor 사례
+- 2026.11 **Quality Culture Board Story Award**<br>CHBP Monitor 사례
 
 ### 사용 기술
 - AWS : Amazon OpenSearch Service, Amazon Kinesis, Amazon QuickSight, CloudWatch, S3, EC2, IAM
@@ -297,7 +297,7 @@ title: "전체 경력·프로젝트·학술 기록"
 
 <h1 id="사이드프로젝트기술서">사이드프로젝트 기술서</h1>
 
-## [claude-resume](https://github.com/ytkim4558/claude-resume) — LLM 요약 기반 Claude Code 세션 피커 (2026.05)
+## [claude-resume](https://github.com/ytkim4558/claude-resume): LLM 요약 기반 Claude Code 세션 피커 (2026.05)
 ### 기간 : 2026.05.16 ~ 2026.05.17 (2일)
 ### Claude Code (Anthropic) 의 과거 대화 히스토리를 LLM 요약으로 빠르게 찾고 이어갈 수 있는 두-패널 인터랙티브 TUI 도구
 
@@ -321,12 +321,12 @@ title: "전체 경력·프로젝트·학술 기록"
 - [코드 리포](https://github.com/ytkim4558/claude-resume)
 - [상세 설계 문서](https://github.com/ytkim4558/claude-toolkit/blob/main/docs/tools/claude-resume.md)
 
-## [claude-toolkit](https://github.com/ytkim4558/claude-toolkit) — Claude Code 워크플로 스킬 모음 (2026.05~)
+## [claude-toolkit](https://github.com/ytkim4558/claude-toolkit): Claude Code 워크플로 스킬 모음 (2026.05~)
 ### 반복되는 작업을 Claude Code 의 자체 스킬로 묶어 재사용 가능하게 만든 도구 모음
 
 ### 포함된 스킬
-- **linkedin-update** : LinkedIn 포스트 / 프로필 섹션 초안을 한·영 양식으로 생성하고 복붙 가능한 마크다운 + 게시 체크리스트로 출력. 컨텐츠 자동화의 현실적 제약(LinkedIn API 권한 제한) 을 인정하고 "준비물 차려서 손에 쥐어주는" 워크플로로 설계
-- **firefly-prompt** : Adobe Firefly 가 잘 알아듣는 영문 프롬프트(주제 + 스타일 + 구도 + 조명) 로 변환. 부정 표현 약점, 30단어 제한 등 모델 특성을 패턴화
+- **linkedin-update**<br>LinkedIn 포스트 / 프로필 섹션 초안을 한·영 양식으로 생성하고 복붙 가능한 마크다운 + 게시 체크리스트로 출력. 컨텐츠 자동화의 현실적 제약(LinkedIn API 권한 제한) 을 인정하고 "준비물 차려서 손에 쥐어주는" 워크플로로 설계
+- **firefly-prompt**<br>Adobe Firefly 가 잘 알아듣는 영문 프롬프트(주제 + 스타일 + 구도 + 조명) 로 변환. 부정 표현 약점, 30단어 제한 등 모델 특성을 패턴화
 
 ### 설계 원칙
 - API 가 닫혀있거나 권한이 비싼 영역(LinkedIn, Adobe Enterprise)에는 자동 게시 시도 대신 "고품질 초안 + 게시 체크리스트" 패턴으로 우회
@@ -338,7 +338,7 @@ title: "전체 경력·프로젝트·학술 기록"
 ### 링크
 - [코드 리포 + 위키](https://github.com/ytkim4558/claude-toolkit)
 
-## [codex-resume](https://github.com/ytkim4558/codex-resume) — OpenAI Codex CLI 세션 검색/재개 도구 (2026.05)
+## [codex-resume](https://github.com/ytkim4558/codex-resume): OpenAI Codex CLI 세션 검색/재개 도구 (2026.05)
 ### 기간 : 2026.05.17
 ### OpenAI Codex CLI 의 로컬 세션 로그를 검색하고 선택한 세션으로 이어갈 수 있게 만든 Windows 친화형 도구
 
@@ -366,7 +366,7 @@ title: "전체 경력·프로젝트·학술 기록"
 
 <p>모바일 개발 입문기에 만든 Android 사이드 프로젝트들.</p>
 
-<h3 id="detail-hotdealppom">HotDealppom (핫딜뽐) — 사용자 관심사 기반 상품 추천 (2016.12 ~ 2017.06)</h3>
+<h3 id="detail-hotdealppom">HotDealppom (핫딜뽐): 사용자 관심사 기반 상품 추천 (2016.12 ~ 2017.06)</h3>
 <ul>
 <li><b>기간</b>: 2016.12 ~ 2017.06 (설계 12주, 개발 8주)</li>
 <li><b>시스템 구성</b>: 안드로이드 앱 + 서버(상품 정보 수집/저장/분석)</li>
@@ -381,7 +381,7 @@ title: "전체 경력·프로젝트·학술 기록"
   <a href="/assets/portfolio/image028.png"><img src="/assets/portfolio/image028.png" alt="HotDealppom 화면 4"></a>
 </div>
 
-<h3 id="detail-bikenavi">BikeNavi — Android 자전거 네비게이션 (2016.09 ~ 2016.11, 10주)</h3>
+<h3 id="detail-bikenavi">BikeNavi: Android 자전거 네비게이션 (2016.09 ~ 2016.11, 10주)</h3>
 <ul>
 <li><b>사용 기술</b>: Android, Volley, Google API, Google Maps API, Tmap API, Facebook API, 카카오 서비스 API, Glide API, PHP, MySQL</li>
 </ul>
@@ -400,14 +400,14 @@ title: "전체 경력·프로젝트·학술 기록"
   <a href="/assets/portfolio/image023.png"><img src="/assets/portfolio/image023.png" alt="BikeNavi 화면 5"></a>
 </div>
 
-<h3>그룹주소록 — 그룹 단위로 관리할 수 있는 안드로이드 연락처 어플</h3>
+<h3>그룹주소록: 그룹 단위로 관리할 수 있는 안드로이드 연락처 어플</h3>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/60rDdIGMNBw" frameborder="0" allowfullscreen></iframe>
 ----------
 
 <h1 id="자격사항">자격 사항</h1>
 
-- **AWS Certified Solutions Architect – Associate** (Amazon Web Services, 발행 2026.02 · 만료 2029.02)
-- **Amazon OpenSearch Service (formerly Amazon Elasticsearch Service) Subject Matter Expert** (Amazon Web Services, 2023.05)
+- **AWS Certified Solutions Architect – Associate**<br>(Amazon Web Services, 발행 2026.02 · 만료 2029.02)
+- **Amazon OpenSearch Service (formerly Amazon Elasticsearch Service) Subject Matter Expert**<br>(Amazon Web Services, 2023.05)
 - 듀오링고 영어 유창성: 중급 (추정치) (Duolingo, 2016.03)
 - OCP 10g (ORACLE, 2009.09 · 만료 2016.03)
 - 정보처리기사 (한국산업인력공단, 2009.06.01) 자격번호 : 09201011975K
@@ -418,7 +418,7 @@ title: "전체 경력·프로젝트·학술 기록"
 <h1 id="언어및병역사항">언어 및 병역 사항</h1>
 
 - 한국어 : 원어민 (Native)
-- 영어 : Professional Working — TOEIC 755 (2010.03), OPIC IM1 (2022.02), 듀오링고 중급 (2016.03)
+- 영어 : Professional Working, TOEIC 755 (2010.03), OPIC IM1 (2022.02), 듀오링고 중급 (2016.03)
 - 일본어 : 초급 (Elementary)
 - 병역 : 전문연구요원 병역특례 (2012.02.21 ~ 2015.02.20) 병과 : 175101 군별 : 육군, 계급 : 이병
 
@@ -436,10 +436,10 @@ title: "전체 경력·프로젝트·학술 기록"
 
 <h1 id="학력">학력</h1>
 
-- **한양대학교 대학원 컴퓨터공학과 석사 4.14/4.50** (2010년 3월 ~ 2012년 2월)
+- **한양대학교 대학원 컴퓨터공학과 석사 4.14/4.50**<br>(2010년 3월 ~ 2012년 2월)
   - 국방과학연구소 프로젝트 참여 : "클러터 환경에서 장애물에 의한 가림표적 추적 및 다중 표적 추적기법 연구", "적외선 대역의 비균질 클러터 환경 분리/추적 기법 연구"
   - C언어 프로그래밍 수업 교육 조교
-- **한국산업기술대학교 컴퓨터공학과 학사 4.24/4.5** (2006년 3월 ~ 2010년 2월)
+- **한국산업기술대학교 컴퓨터공학과 학사 4.24/4.5**<br>(2006년 3월 ~ 2010년 2월)
   - 졸업작품 : "실시간 스트리밍 기반의 교내방송시스템 (Real-time Streaming based Campus Broadcast System)"
 - 동북고등학교 (2002년 3월 ~ 2005년 2월)
 
