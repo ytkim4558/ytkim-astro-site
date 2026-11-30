@@ -63,7 +63,7 @@ function extractGeminiText(payload) {
   return chunks.join('\n').trim();
 }
 
-async function answerWithWorkersAi(ai, model, question, history) {
+async function answerWithWorkersAi(ai, model, question, history, debug) {
   const messages = [
     { role: 'system', content: `${SYSTEM_PROMPT}\n\n${profileContext()}` },
     ...history.map((message) => ({ role: message.role, content: message.content })),
@@ -76,11 +76,12 @@ async function answerWithWorkersAi(ai, model, question, history) {
     temperature: 0.4,
   });
 
+  if (debug) debug.raw = JSON.stringify(result)?.slice(0, 700);
   const answer = typeof result === 'string' ? result : typeof result?.response === 'string' ? result.response : '';
   return answer.trim();
 }
 
-async function answerWithGemini(apiKey, model, question, history) {
+async function answerWithGemini(apiKey, model, question, history, debug) {
   const contents = history.map((message) => ({
     role: message.role === 'user' ? 'user' : 'model',
     parts: [{ text: message.content }],
@@ -97,7 +98,7 @@ async function answerWithGemini(apiKey, model, question, history) {
     }),
   });
 
-  if (!response.ok) return '';
+  if (!response.ok) { if (debug) debug.geminiStatus = response.status; return ''; }
   return extractGeminiText(await response.json());
 }
 
@@ -126,7 +127,7 @@ export async function POST({ request }) {
   if (ai) {
     const model = env?.PROFILE_CHAT_MODEL || DEFAULT_AI_MODEL;
     try {
-      const answer = await answerWithWorkersAi(ai, model, question, history);
+      const answer = await answerWithWorkersAi(ai, model, question, history, debug);
       if (answer) return json(200, { answer, source: 'workers-ai', model });
       debug.aiEmpty = true;
     } catch (error) {
@@ -138,7 +139,7 @@ export async function POST({ request }) {
   if (geminiKey) {
     const model = env?.GEMINI_PROFILE_MODEL || DEFAULT_GEMINI_MODEL;
     try {
-      const answer = await answerWithGemini(geminiKey, model, question, history);
+      const answer = await answerWithGemini(geminiKey, model, question, history, debug);
       if (answer) return json(200, { answer, source: 'gemini-generate-content', model });
     } catch (error) {
       debug.geminiError = String(error && error.message || error);
