@@ -122,12 +122,15 @@ export async function POST({ request }) {
 
   // Each provider gets its own try: a retired model id or an outage on one
   // provider must not stop the next one from answering.
+  let debug = { ai: !!ai, gemini: !!geminiKey };
   if (ai) {
     const model = env?.PROFILE_CHAT_MODEL || DEFAULT_AI_MODEL;
     try {
       const answer = await answerWithWorkersAi(ai, model, question, history);
       if (answer) return json(200, { answer, source: 'workers-ai', model });
+      debug.aiEmpty = true;
     } catch (error) {
+      debug.aiError = String(error && error.message || error);
       console.warn('[profile-chat] workers ai call failed', error);
     }
   }
@@ -138,11 +141,12 @@ export async function POST({ request }) {
       const answer = await answerWithGemini(geminiKey, model, question, history);
       if (answer) return json(200, { answer, source: 'gemini-generate-content', model });
     } catch (error) {
+      debug.geminiError = String(error && error.message || error);
       console.warn('[profile-chat] gemini call failed', error);
     }
   }
 
-  return json(502, { error: 'no model answered', fallback: 'local-index' });
+  return json(502, { error: 'no model answered', fallback: 'local-index', debug });
 }
 
 export function ALL() {
