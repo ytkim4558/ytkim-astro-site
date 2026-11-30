@@ -144,5 +144,31 @@ const homePath = locale === 'ko' ? '/' : `/${locale}/`;
         syncButtons();
       })();
     </script>
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var header = document.querySelector('.site-header');
+        var tabs = document.querySelector('.section-links');
+
+        function sync() {
+          if (header) {
+            root.style.setProperty('--chrome-h', Math.round(header.getBoundingClientRect().height) + 'px');
+          }
+          root.style.setProperty('--tabs-h', tabs ? Math.round(tabs.getBoundingClientRect().height) + 'px' : '0px');
+        }
+
+        sync();
+        window.addEventListener('resize', sync);
+        window.addEventListener('load', sync);
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(sync).catch(function () {});
+        }
+        if (typeof ResizeObserver === 'function') {
+          var observer = new ResizeObserver(sync);
+          if (header) observer.observe(header);
+          if (tabs) observer.observe(tabs);
+        }
+      })();
+    </script>
   </body>
 </html>
