@@ -11,9 +11,9 @@ export const PROFILE_INDEX = [
       '요약', '소개', '프로필', '누구', '경력 요약', 'summary', 'about', 'who', 'profile', 'overview', 'introduce',
     ],
     answer:
-      '김용탁은 AWS(아마존웹서비시즈코리아)에서 2022년 4월부터 Cloud Support Engineer II로 일하는 클라우드 지원 엔지니어입니다. Amazon OpenSearch Service L3 SME(사내 Tier-3)로 전 세계 escalation을 처리하고, Kiro 기반 CHBP Monitor와 CDP 리전 마이그레이션 같은 운영 개선을 이끌었습니다. 그 전에는 CJ 올리브네트웍스 데이터 플랫폼, G.Bike 모빌리티, Teamnova 모바일 앱, DioTek OCR, Digital Aria 3D GUI에서 제품과 플랫폼을 만들었습니다.',
+      '김용탁은 AWS(아마존웹서비시즈코리아)에서 2022년 4월부터 Cloud Support Engineer II로 일하는 클라우드 지원 엔지니어입니다. Amazon OpenSearch Service L3 SME(사내 Tier-3)로 전 세계 escalation을 처리하고, Kiro 기반 CHBP (Case Handling Best Practices) Advisor와 CDP 리전 마이그레이션 같은 운영 개선을 이끌었습니다. 그 전에는 CJ 올리브네트웍스 데이터 플랫폼, G.Bike 모빌리티, Teamnova 모바일 앱, DioTek OCR, Digital Aria 3D GUI에서 제품과 플랫폼을 만들었습니다.',
     link: { href: '/portfolio/', label: '포트폴리오 전체 보기' },
-    followUps: ['AWS에서 무슨 일을 했어?', 'CHBP Monitor가 뭐야?', '석사 학력은?'],
+    followUps: ['AWS에서 무슨 일을 했어?', 'CHBP Advisor가 뭐야?', '석사 학력은?'],
   },
   {
     id: 'aws',
@@ -26,18 +26,18 @@ export const PROFILE_INDEX = [
     answer:
       '2022년 4월부터 AWS Cloud Support Engineer로 OpenSearch, Kinesis, QuickSight 고객 기술 지원을 합니다. 2023년 5월 Amazon OpenSearch Service SME(사내 Tier-3)로 인증받아 전 세계 escalation을 처리하고, 2023년 10월 Cloud Support Engineer II로 승급했습니다. 인덱싱·쿼리 성능·클러스터 스케일링·실시간 분석 아키텍처 문제를 진단하고 서비스팀과 장기 해결책을 만듭니다.',
     link: { href: '/portfolio/#aws-impact', label: 'AWS Impact 섹션' },
-    followUps: ['CHBP Monitor가 뭐야?', 'CDP 마이그레이션은?', 'AWS 수상 이력 보여줘'],
+    followUps: ['CHBP Advisor가 뭐야?', 'CDP 마이그레이션은?', 'AWS 수상 이력 보여줘'],
   },
   {
     id: 'chbp',
     group: 'AWS',
-    title: 'CHBP Monitor (Kiro 기반)',
+    title: 'CHBP (Case Handling Best Practices) Advisor (Kiro 기반)',
     keywords: [
       'chbp', 'kiro', '모니터', 'monitor', '케이스', 'case', '핸들링', 'best practice', '알림', 'digest', 'ocr',
       'quality culture', '품질', '매니저',
     ],
     answer:
-      'CHBP Monitor는 고객 케이스와 내부 서비스팀 escalation 티켓에서 핸들링 기준 이탈과 진행상황 누락을 탐지해 매니저 요약과 엔지니어 개인 알림을 보내는 사내 모니터링 플랫폼입니다. 온콜 스크린샷 OCR, 매니저 체인 lookup, 영문 escalation 메일 생성을 하나의 흐름으로 묶었고, 한국에서 시작해 일본·대만·ANZ로 확장했습니다. 이 사례로 Quality Culture Board Story Award(2026.11)를 받았고 APJ Top ~100 Kiro/Q Developer CLI Power User(2025.12)에 선정됐습니다.',
+      'CHBP Advisor는 고객 케이스와 내부 서비스팀 escalation 티켓에서 핸들링 기준 이탈과 진행상황 누락을 탐지해 매니저 요약과 엔지니어 개인 알림을 보내는 사내 모니터링 플랫폼입니다. 온콜 스크린샷 OCR, 매니저 체인 lookup, 영문 escalation 메일 생성을 하나의 흐름으로 묶었고, 한국에서 시작해 일본·대만·ANZ로 확장했습니다. 이 사례로 Korea Support Engineering 품질 사례 2회 선정(2026.07, 2026.11)에 이름을 올렸고 APJ Top ~100 Kiro/Q Developer CLI Power User(2025.12)에 선정됐습니다.',
     link: { href: '/portfolio/#aws-impact', label: 'AWS Impact 섹션' },
     followUps: ['CDP 마이그레이션은?', '업무 자동화 사례 더 보여줘'],
   },
@@ -51,7 +51,7 @@ export const PROFILE_INDEX = [
     answer:
       'AWS Countdown Premium(CDP) 리전 마이그레이션에서 OpenSearch 담당으로 참여했습니다(2026.11 종료). 복제 계획을 실제 도메인과 대조해 검증하고, 테스트 환경에서 전제조건을 재현하는 과정에서 공개 문서 오류를 발견했습니다. 컷오버 1주 전 런북을 검토하고 프로덕션 컷오버를 모니터링해 서버 오류 0건으로 완료했습니다.',
     link: { href: '/portfolio/#aws-impact', label: 'AWS Impact 섹션' },
-    followUps: ['CHBP Monitor가 뭐야?', 'OpenSearch 장애 대응 사례'],
+    followUps: ['CHBP Advisor가 뭐야?', 'OpenSearch 장애 대응 사례'],
   },
   {
     id: 'cj',
@@ -218,9 +218,9 @@ export const PROFILE_INDEX = [
       'area of the year', '승급', 'promotion', 'saa', 'solutions architect', 'power user', '표창', '상',
     ],
     answer:
-      '주요 인정은 Amazon OpenSearch Service SME(2023.05, 사내 Tier-3), Cloud Support Engineer II 승급(2023.10), AWSome All-Star(2024.12), APJ Area of the Year(2025.02), APJ Top ~100 Kiro/Q Developer CLI Power User(2025.12), AWS Certified Solutions Architect - Associate(2026.02), Quality Culture Board Story Award(2026.11)입니다. 그 외 AWSome Builder 3회, OCP 10g, 정보처리기사가 있습니다.',
+      '주요 인정은 Amazon OpenSearch Service SME(2023.05, 사내 Tier-3), Cloud Support Engineer II 승급(2023.10), AWSome All-Star(2024.12), APJ Area of the Year(2025.02), APJ Top ~100 Kiro/Q Developer CLI Power User(2025.12), AWS Certified Solutions Architect - Associate(2026.02), Korea Support Engineering 품질 사례 2회 선정(2026.07, 2026.11)입니다. 그 외 AWSome Builder 3회, OCP 10g, 정보처리기사가 있습니다.',
     link: { href: '/portfolio/#aws-impact', label: 'AWS Impact 섹션' },
-    followUps: ['CHBP Monitor가 뭐야?', 'OpenSearch SME가 뭐야?'],
+    followUps: ['CHBP Advisor가 뭐야?', 'OpenSearch SME가 뭐야?'],
   },
   {
     id: 'automation',
@@ -234,7 +234,7 @@ export const PROFILE_INDEX = [
     answer:
       'MCP로 Slack, Outlook, wiki, ticket search, local tools를 연결해 고객 응답 초안, 공식 URL 검증, 유사 문서·티켓 검색, case aging triage, escalation readiness check를 자동화하는 내부 워크플로를 설계했습니다. OpenSearch ELB log 분석 도구 전환 가이드, CDP 한국팀 escalation 런북, Analytics onboarding 자료를 정리했고, OpenSearch SME 후보 멘토링과 mock session, best-practice 위키 운영을 했습니다.',
     link: { href: '/portfolio/#aws-impact', label: 'AWS Impact 섹션' },
-    followUps: ['CHBP Monitor가 뭐야?', 'MCP로 뭘 자동화했어?'],
+    followUps: ['CHBP Advisor가 뭐야?', 'MCP로 뭘 자동화했어?'],
   },
   {
     id: 'military',

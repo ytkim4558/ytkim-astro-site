@@ -22,7 +22,7 @@ title: "전체 경력·프로젝트·학술 기록"
 - 실시간 분석 및 시각화 솔루션 아키텍처 권장사항 제공
 
 ### 주요 성과·도구
-- **CHBP Monitor (Kiro 기반 Case Handling Best Practice Monitoring)**<br>고객 케이스와 내부 서비스팀 escalation 티켓에서 핸들링 기준 이탈·진행상황 누락을 탐지해 매니저에게 다음 조치가 담긴 요약, 엔지니어에게 개인 케이스 일일 알림을 발송. 온콜 스크린샷 OCR, 매니저 체인 lookup, 영문 escalation 메일 생성을 하나의 흐름으로 통합. 한국에서 시작해 일본·대만·ANZ 매니저 요청으로 확장했고 **Quality Culture Board Story Award(2026.11)** 수상
+- **CHBP (Case Handling Best Practices) Advisor (Kiro 기반 케이스 품질 모니터)**<br>고객 케이스와 내부 서비스팀 escalation 티켓에서 핸들링 기준 이탈·진행상황 누락을 탐지해 매니저에게 다음 조치가 담긴 요약, 엔지니어에게 개인 케이스 일일 알림을 발송. 온콜 스크린샷 OCR, 매니저 체인 lookup, 영문 escalation 메일 생성을 하나의 흐름으로 통합. 한국에서 시작해 일본·대만·ANZ 매니저 요청으로 확장했고 **Korea Support Engineering 품질 사례 2회 선정(2026.07, 2026.11)**
 - **AWS Countdown Premium(CDP) 리전 마이그레이션 (2026.11 종료)**<br>리전 이전 OpenSearch 담당. 복제 계획을 실제 도메인과 대조해 검증하고, 테스트 환경에서 전제조건을 재현하는 과정에서 공개 문서 오류를 발견. 컷오버 1주 전 런북을 검토하고 프로덕션 컷오버를 모니터링해 **서버 오류 0건** 확인
 - **ELB log-analysis tool migration**<br>dependency deprecation에 맞춰 사내 로그 분석 도구를 이전하고 팀 워크플로 복구
 - **AWS Countdown Premium 한국어 플레이북**<br>한국 리전 runbook 작성·유지
@@ -34,7 +34,7 @@ title: "전체 경력·프로젝트·학술 기록"
 - 2025.02 **APJ Area of the Year**<br>APJ Support Engineering 리더십 인정
 - 2025.12 **APJ Top ~100 Kiro / Q Developer CLI Power User**<br>APJ Support Engineering 조직 내 AWS Developer Tools 팀 선정, MCP·AI agent 개선 캠페인 use-case 기여
 - 2026.02 **AWS Certified Solutions Architect – Associate** 취득
-- 2026.11 **Quality Culture Board Story Award**<br>CHBP Monitor 사례
+- 2026.07 · 2026.11 **Korea Support Engineering 품질 사례 2회 선정**<br>CHBP Advisor 사례
 
 ### 사용 기술
 - AWS : Amazon OpenSearch Service, Amazon Kinesis, Amazon QuickSight, CloudWatch, S3, EC2, IAM
@@ -426,7 +426,7 @@ title: "전체 경력·프로젝트·학술 기록"
 
 <h1 id="수상경력">수상 경력</h1>
 
-- **Quality Culture Board Story Award**, Amazon Web Services, 2026.11 (CHBP Monitor)
+- **Korea Support Engineering 품질 사례 2회 선정**, Amazon Web Services (Korea Support Engineering), 2026.07 · 2026.11 (CHBP Advisor)
 - **APJ Top ~100 Kiro / Q Developer CLI Power User**, AWS APJ Support Engineering, 2025.12
 - **APJ Area of the Year**, AWS APJ Support Engineering, 2025.02
 - **AWSome All-Star**, Amazon Web Services, 2024.12
@@ -521,7 +521,7 @@ IBM Cloud Pak for Data 를 OpenShift 환경에 통합하는 엔터프라이즈�
 - 2023년 10월 Cloud Support Engineer II 승급
 - 2024년 12월 AWSome All-Star, 2025년 2월 APJ Area of the Year, 2025년 12월 APJ Top ~100 Kiro / Q Developer CLI Power User
 - 2026년 2월 AWS Certified Solutions Architect – Associate 취득
-- 2026년 11월 Quality Culture Board Story Award (Kiro 기반 CHBP Monitor)
+- 2026년 7월·11월 Korea Support Engineering 품질 사례 2회 선정 (CHBP Advisor)
 - OpenSearch L3 SME로 글로벌 enterprise 고객의 복잡한 분산 시스템 문제 해결 및 아키텍처 권장사항 제공
 - AWS Countdown Premium(CDP) 리전 마이그레이션에서 OpenSearch 담당(복제 계획 검증, 테스트 재현, 프로덕션 컷오버 서버 오류 0건)
 - 영문 기술 커뮤니케이션 및 글로벌 서비스 팀과의 협업 경험 축적

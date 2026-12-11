@@ -90,7 +90,7 @@ function search(query: string) {
 
 const ENTRY_BY_ID = new Map(INDEX.map((entry) => [entry.id, entry]));
 
-const STARTER_PROMPTS = ['한 줄 요약', 'CHBP Monitor가 뭐야?', 'CDP 마이그레이션', '지바이크에서는?', '수상 이력', '석사 학력'];
+const STARTER_PROMPTS = ['한 줄 요약', 'CHBP Advisor가 뭐야?', 'CDP 마이그레이션', '지바이크에서는?', '수상 이력', '석사 학력'];
 
 const DEFAULT_FOLLOW_UPS = ['한 줄 요약', '대표 프로젝트 알려줘', 'AWS 수상 이력 보여줘', '기술 스택'];
 
